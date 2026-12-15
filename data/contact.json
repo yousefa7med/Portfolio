@@ -2,13 +2,13 @@
   "title": "Let's Build Something Useful.",
   "lead": "Open to Flutter engineering, product-minded software roles, and thoughtful collaborations.",
   "email": {
-    "address": null,
+    "address": "youssefahmedserag@gmailcom",
     "display": "Email address pending configuration in data/contact.json",
-    "status": "pending"
+    "status": "ready"
   },
   "form": {
-    "endpoint": null,
-    "note": "No backend form endpoint is configured yet. Submitting validates your message and shows a clear fallback until a real endpoint or email address is supplied in data/contact.json."
+    "endpoint": "https://api.web3forms.com/submit",
+    "access_key": "b6272018-a3ae-4e40-a35d-ea1f15b4a8f6"
   },
   "cv": {
     "label": "Download Resume (PDF)",

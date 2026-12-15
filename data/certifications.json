@@ -6,33 +6,34 @@
       "issuer": "Digital Egypt Pioneers Initiative (DEPI)",
       "program": "Flutter Developer Track",
       "credentialName": {
-        "label": "Certificate title pending confirmation",
-        "status": "pending"
+        "label": "DEPI | Cross Platform Mobile App Developer",
+        "status": "ready"
       },
       "date": {
-        "label": "Date pending",
-        "status": "pending"
+        "label": "06/2025 – 01/2026 ",
+   "status": "ready"  
       },
       "verificationUrl": {
-        "url": null,
-        "status": "pending"
+        "url": "https://drive.google.com/file/d/1ORyKgo6H8vxJas9UZiIthCYq9chhGi9o/view",
+                "status": "ready"
+
       }
-    },
+    },      
     {
       "id": "iti-cert",
       "issuer": "Information Technology Institute (ITI)",
       "program": "Technical Training & Certifications",
       "credentialName": {
-        "label": "Certificate title(s) pending confirmation",
-        "status": "pending"
+        "label": "ITI Summer Training | Mobile App Development using Flutter",
+        "status": "ready"
       },
       "date": {
-        "label": "Date pending",
-        "status": "pending"
+        "label": "08/2025",
+        "status": "ready"
       },
       "verificationUrl": {
-        "url": null,
-        "status": "pending"
+        "url": "https://drive.google.com/file/d/1lQ-jXK_IFFN5uNm6Q1OgMuVp8Ldywqu0/view",
+        "status": "ready"
       }
     }
   ]

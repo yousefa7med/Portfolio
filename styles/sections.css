@@ -754,6 +754,73 @@
   gap: var(--space-2);
 }
 
+.certification-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.certification-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.certification-item__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.certification-item__title {
+  font-size: var(--text-lg);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.certification-item__issuer {
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.certification-item__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.certification-item__label {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.certification-item__value {
+  color: var(--text-secondary);
+}
+
+.certification-item__link {
+  color: var(--accent-coral);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+}
+
+.certification-item__link:hover {
+  opacity: 0.8;
+}
+
 /* ==========================================================================
    7. CONTACT SECTION
    ========================================================================== */

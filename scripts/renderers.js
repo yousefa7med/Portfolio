@@ -532,11 +532,46 @@ export function renderExperience(experience, education, certifications) {
     const card = el('article', 'credential-card');
     card.appendChild(el('span', 'bento-card__tag', 'Certifications & Training'));
     card.appendChild(el('h3', 'bento-card__title', certifications.title || 'Programs'));
-    const ul = el('ul', 'timeline-item__highlights');
+
+    const list = el('ul', 'certification-list');
     certifications.entries.forEach((cert) => {
-      ul.appendChild(el('li', '', `${cert.issuer} — ${cert.program}`));
+      const item = el('article', 'certification-item');
+
+      const header = el('div', 'certification-item__header');
+      header.appendChild(el('h4', 'certification-item__title', cert.program));
+      header.appendChild(el('p', 'certification-item__issuer', cert.issuer));
+      item.appendChild(header);
+
+      if (cert.credentialName?.label) {
+        const nameRow = el('div', 'certification-item__row');
+        nameRow.appendChild(el('span', 'certification-item__label', 'Certificate'));
+        nameRow.appendChild(el('span', 'certification-item__value', cert.credentialName.label));
+        item.appendChild(nameRow);
+      }
+
+      if (cert.date?.label) {
+        const dateRow = el('div', 'certification-item__row');
+        dateRow.appendChild(el('span', 'certification-item__label', 'Date'));
+        dateRow.appendChild(el('span', 'certification-item__value', cert.date.label));
+        item.appendChild(dateRow);
+      }
+
+      if (cert.verificationUrl?.url && cert.verificationUrl.status === 'ready') {
+        const link = el('a', 'certification-item__link', 'View credential');
+        link.href = cert.verificationUrl.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.appendChild(link);
+      } else if (cert.verificationUrl?.url === null || cert.verificationUrl?.status === 'pending') {
+        const noteRow = el('div', 'certification-item__row');
+        noteRow.appendChild(el('span', 'certification-item__label', 'Verify'));
+        noteRow.appendChild(el('span', 'pending-note', 'Verification URL pending'));
+        item.appendChild(noteRow);
+      }
+
+      list.appendChild(item);
     });
-    card.appendChild(ul);
+    card.appendChild(list);
     credGrid.appendChild(card);
   }
 
@@ -662,12 +697,14 @@ export function renderContact(contact, social, navigation) {
       return;
     }
 
-    if (contact.form?.endpoint) {
+    if (contact.form?.endpoint && contact.form.access_key) {
       try {
+        const body = { name: nameVal, email: emailVal, message: msgVal };
+        if (contact.form.access_key) body.access_key = contact.form.access_key;
         const res = await fetch(contact.form.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name: nameVal, email: emailVal, message: msgVal })
+          body: JSON.stringify(body)
         });
         if (!res.ok) throw new Error('Submission failed');
         feedback.textContent = 'Message sent successfully.';
