@@ -336,18 +336,14 @@ export function renderProjects(projectsData) {
     if (shots.length > 0) {
       let activeIndex = 0;
       const rig = el('div', 'phone-rig');
-      const phone = el('div', 'phone-mockup');
-      const screen = el('div', 'phone-mockup__screen');
 
       const img = document.createElement('img');
       img.src = shots[0].src;
       img.alt = shots[0].alt;
       img.loading = 'lazy';
       img.decoding = 'async';
-      screen.appendChild(img);
-      phone.appendChild(screen);
-      rig.appendChild(phone);
-      attachPhoneTilt(rig, phone);
+      rig.appendChild(img);
+      attachPhoneTilt(rig, img);
       visual.appendChild(rig);
 
       const controls = el('div', 'carousel-controls');

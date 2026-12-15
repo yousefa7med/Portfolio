@@ -1,103 +1,99 @@
 {
   "title": "Selected Projects",
   "lead": "Real Flutter products examined through Problem, Decision, and Craft each stage backed by actual application screens.",
-  "projects": [  
-{
-  "slug": "kira",
-  "title": "KIRA",
-  "tagline": "Upload a spreadsheet, get a full business report, AI insights, and an assistant that answers questions about your data. Arabic-first, no analyst required.",
-  "status": "In Development",
-  "domain": "AI Business Intelligence",
-  "ambientColor": "#0B5C6B",
-  "stack": [
-    "Flutter",
-    "UI/UX Design",
-    "Product Thinking",
-    "Business Analysis",
-    "REST APIs"
-  ],
-  "cover": {
-    "src": "assets/images/projects/kira/kira-banner.png",
-    "alt": "KIRA AI-powered business intelligence and decision support platform",
-    "status": "ready"
-  },
-  "screenshots": [
+  "projects": [
     {
-      "src": "assets/images/projects/kira/dashboard.png",
-      "alt": "KIRA business intelligence dashboard presenting key business metrics",
-      "label": "Dashboard"
+      "slug": "kira",
+      "title": "KIRA",
+      "tagline": "Upload a spreadsheet, get a full business report, AI insights, and an assistant that answers questions about your data. Arabic-first, no analyst required.",
+      "status": "In Development",
+      "domain": "AI Business Intelligence",
+      "ambientColor": "#0B5C6B",
+      "stack": [
+        "Flutter",
+        "UI/UX Design",
+        "Product Thinking",
+        "Business Analysis",
+        "REST APIs"
+      ],
+      "cover": {
+        "src": "assets/images/projects/kira/kira-banner.png",
+        "alt": "KIRA AI-powered business intelligence and decision support platform",
+        "status": "ready"
+      },
+      "screenshots": [
+        {
+          "src": "assets/images/projects/kira/upload.png",
+          "alt": "KIRA data upload interface for submitting business datasets",
+          "label": "Data Upload"
+        },
+        {
+          "src": "assets/images/projects/kira/dashboard.png",
+          "alt": "KIRA business intelligence dashboard presenting key business metrics",
+          "label": "Dashboard"
+        },
+        {
+          "src": "assets/images/projects/kira/insights.png",
+          "alt": "KIRA AI-generated business insights and analytical findings",
+          "label": "Insights"
+        },
+        {
+          "src": "assets/images/projects/kira/chat.png",
+          "alt": "KIRA conversational AI interface for exploring business data",
+          "label": "AI Chat"
+        },
+        {
+          "src": "assets/images/projects/kira/history.png",
+          "alt": "KIRA report history displaying previously analyzed datasets",
+          "label": "History"
+        },
+        {
+          "src": "assets/images/projects/kira/login.png",
+          "alt": "KIRA user authentication interface",
+          "label": "Authentication"
+        }
+      ],
+      "story": {
+        "problem": "Most SME owners sit on sales, inventory, and expense spreadsheets they can't turn into decisions. BI tools are built for analysts, and hiring one is expensive.",
+        "decision": "Reduced the whole workflow to one action: upload a file. KIRA returns a complete report with KPIs, insights, and recommendations, then lets the owner ask follow-up questions in plain Arabic.",
+        "craft": "Contributed across the product lifecycle, from business requirements and end-to-end UI/UX design in Figma to Flutter implementation and REST API integration. Focused on building responsive interfaces, clear data presentation, and reliable asynchronous UI states."
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yousefa7med/KIRA",
+          "status": "ready"
+        }
+      ],
+      "caseStudy": {
+        "overview": [
+          {
+            "type": "paragraph",
+            "content": "KIRA is an AI-powered business intelligence and decision-support platform designed to help business owners, executives, and operational teams understand their data without requiring technical or advanced analytical expertise."
+          },
+          {
+            "type": "paragraph",
+            "content": "Users can provide business datasets through supported sources such as Excel, CSV, and Google Drive, receive processed analytics and insights, and explore their reports through an AI-powered conversational interface."
+          },
+          {
+            "type": "paragraph",
+            "content": "Designed with an Arabic-first approach for businesses in Egypt and the Gulf, KIRA aims to make data-driven decision-making accessible to non-technical users."
+          }
+        ],
+        "problem": "Businesses already hold the data they need to decide what to do next, but most owners can't use it. They lack analytical skills, BI tools are built for analysts rather than operators, valuable data stays locked in spreadsheets, and specialist analysts or enterprise BI licenses are costly for small and mid-sized companies. The businesses that would benefit most from data-driven decisions are the least equipped to make them.",
+        "targetUsers": "Business owners, CEOs, general managers, and decision-makers in SMEs and growing businesses, particularly those in retail, manufacturing, and operations, who need accessible business intelligence without dealing with complex analytics tools.",
+        "role": "Contributed to product definition, business analysis, UX strategy, and mobile engineering. Participated in identifying the business problem, defining target users and product goals, translating business needs into functional requirements and feature scope, designing the complete UI/UX in Figma from user flows to high-fidelity screens, and implementing the mobile application using Flutter with backend API integration.",
+        "designApproach": "Started with understanding the business problem, target audience, and product goals before translating them into user flows and functional requirements. Developed the complete interface in Figma, progressing from wireframes to high-fidelity designs. Applied a mobile-first approach with clear visual hierarchy, progressive disclosure, and consistent interaction patterns to make complex business information easier to understand and navigate. Considered bilingual support across the user experience.",
+        "challenges": "Bridging business requirements, user experience, and technical implementation within a data-intensive mobile product. The main challenge was making analytical information understandable to non-technical users while maintaining a consistent experience across different data states, bilingual interfaces, and asynchronous backend interactions.",
+        "learnings": "Working across product definition, business analysis, UI/UX design, and Flutter implementation highlighted the importance of connecting engineering decisions to actual user and business needs. Defining requirements and user flows before implementation helped reduce ambiguity, while designing with both product behavior and technical constraints in mind led to more coherent and maintainable experiences.",
+        "outcome": null
+      }
     },
-    {
-      "src": "assets/images/projects/kira/insights.png",
-      "alt": "KIRA AI-generated business insights and analytical findings",
-      "label": "Insights"
-    },
-    {
-      "src": "assets/images/projects/kira/chat.png",
-      "alt": "KIRA conversational AI interface for exploring business data",
-      "label": "AI Chat"
-    },
-    {
-      "src": "assets/images/projects/kira/upload.png",
-      "alt": "KIRA data upload interface for submitting business datasets",
-      "label": "Data Upload"
-    },
-    {
-      "src": "assets/images/projects/kira/history.png",
-      "alt": "KIRA report history displaying previously analyzed datasets",
-      "label": "History"
-    },
-    {
-      "src": "assets/images/projects/kira/login.png",
-      "alt": "KIRA user authentication interface",
-      "label": "Authentication"
-    }
-  ],
- "story": {
-    "problem": "Most SME owners sit on sales, inventory, and expense spreadsheets they can't turn into decisions. BI tools are built for analysts, and hiring one is expensive.",
-    "decision": "Reduced the whole workflow to one action: upload a file. KIRA returns a complete report with KPIs, insights, and recommendations, then lets the owner ask follow-up questions in plain Arabic.",
-    "craft": "Contributed across the product lifecycle, from business requirements and end-to-end UI/UX design in Figma to Flutter implementation and REST API integration. Focused on building responsive interfaces, clear data presentation, and reliable asynchronous UI states."
-  },
-  "links": [
-     {
-      "label": "GitHub",
-      "url": "https://github.com/yousefa7med/KIRA",
-      "status": "ready"
-    }
-  ],
-  "caseStudy": {
-"overview": [
-  {
-    "type": "paragraph",
-    "content": "KIRA is an AI-powered business intelligence and decision-support platform designed to help business owners, executives, and operational teams understand their data without requiring technical or advanced analytical expertise."
-  },
-  {
-    "type": "paragraph",
-    "content":"Users can provide business datasets through supported sources such as Excel, CSV, and Google Drive, receive processed analytics and insights, and explore their reports through an AI-powered conversational interface."
-  },
-  {
-    "type": "paragraph",
-    "content":"Designed with an Arabic-first approach for businesses in Egypt and the Gulf, KIRA aims to make data-driven decision-making accessible to non-technical users."
-    }
-
-
-],    "problem": "Businesses already hold the data they need to decide what to do next, but most owners can't use it. They lack analytical skills, BI tools are built for analysts rather than operators, valuable data stays locked in spreadsheets, and specialist analysts or enterprise BI licenses are costly for small and mid-sized companies. The businesses that would benefit most from data-driven decisions are the least equipped to make them.",
-    "targetUsers": "Business owners, CEOs, general managers, and decision-makers in SMEs and growing businesses, particularly those in retail, manufacturing, and operations, who need accessible business intelligence without dealing with complex analytics tools.",
-    "role": "Contributed to product definition, business analysis, UX strategy, and mobile engineering. Participated in identifying the business problem, defining target users and product goals, translating business needs into functional requirements and feature scope, designing the complete UI/UX in Figma from user flows to high-fidelity screens, and implementing the mobile application using Flutter with backend API integration.",
-    
-  
-    "designApproach": "Started with understanding the business problem, target audience, and product goals before translating them into user flows and functional requirements. Developed the complete interface in Figma, progressing from wireframes to high-fidelity designs. Applied a mobile-first approach with clear visual hierarchy, progressive disclosure, and consistent interaction patterns to make complex business information easier to understand and navigate. Considered bilingual support across the user experience.",
-    "challenges": "Bridging business requirements, user experience, and technical implementation within a data-intensive mobile product. The main challenge was making analytical information understandable to non-technical users while maintaining a consistent experience across different data states, bilingual interfaces, and asynchronous backend interactions.",
-    "learnings": "Working across product definition, business analysis, UI/UX design, and Flutter implementation highlighted the importance of connecting engineering decisions to actual user and business needs. Defining requirements and user flows before implementation helped reduce ambiguity, while designing with both product behavior and technical constraints in mind led to more coherent and maintainable experiences.",
-    "outcome": null
-  }
-}
-, 
     {
       "slug": "inventra",
       "title": "Inventra",
       "tagline": "Arabic-first, offline-first inventory and sales management built for uninterrupted daily store operations.",
-      "status": "Ongoing",
+      "status": "Completed",
       "domain": "Retail & Inventory Systems",
       "ambientColor": "#4A54F1",
       "stack": [
@@ -122,8 +118,8 @@
       "links": [
         {
           "label": "GitHub",
-  "url": "https://github.com/yousefa7med/Inventra",
-      "status": "ready"
+          "url": "https://github.com/yousefa7med/Inventra",
+          "status": "ready"
         }
       ],
       "caseStudy": {
@@ -131,16 +127,13 @@
         "problem": "Many small-business inventory tools assume stable connectivity and treat Arabic as a secondary translation layer. Store operators face intermittent connections and need fast, native RTL workflows during daily sales.",
         "targetUsers": "Independent shop owners, retail staff, and small-business operators managing daily stock levels and sales in Arabic.",
         "role": "Product thinking, UX structure, and end-to-end Flutter engineering.",
- 
-
-     
         "designApproach": "Focused on high-contrast, scannable stock states and uncluttered sales workflows so operators can complete actions quickly under real shop conditions.",
         "challenges": "Designing a reliable database structure for interconnected inventory, sales, and financial operations while maintaining data consistency across related transactions. Building an offline-first architecture that ensures reliable data access and persistence without internet connectivity. Translating real-world business workflows into clear, maintainable software features while handling complex relationships and edge cases. Balancing development speed through AI-assisted tools with code quality, architectural consistency, and a solid understanding of generated solutions.",
         "learnings": "Designing databases through structured data modeling and ERDs establishes clear entity relationships and a reliable foundation for data management. Understanding database transactions and ACID properties ensures data consistency across related operations. Adopting offline-first architecture and prioritizing data integrity from the beginning improves reliability and prevents costly rework. Applying product thinking ensures technical decisions align with real-world business workflows and user needs. Leveraging AI-assisted development (Vibe Coding) accelerates implementation when guided by strong engineering judgment and code quality standards.",
         "outcome": null
       }
     },
-  {
+    {
       "slug": "go-metro",
       "title": "Go Metro",
       "tagline": "Cairo Metro companion for fast route finding, nearest station discovery, and bilingual commuting.",
@@ -189,8 +182,8 @@
       "links": [
         {
           "label": "GitHub",
-  "url": "https://github.com/yousefa7med/Go_Metro",
-      "status": "ready"
+          "url": "https://github.com/yousefa7med/Go_Metro",
+          "status": "ready"
         }
       ],
       "caseStudy": {
@@ -198,7 +191,6 @@
         "problem": "Navigating multi-line metro transfers while on the move requires immediate answers where is the closest station, which line do I take, and where do I transfer in the rider's preferred language.",
         "targetUsers": "Daily Cairo Metro commuters, students, and visitors navigating the network.",
         "role": "Flutter development, transit flow design, and bilingual UX implementation.",
-       
         "designApproach": "Designed around clarity under time pressure—clear origin/destination pairing, transfer visibility, and unambiguous bilingual station labels.",
         "challenges": "Maintaining consistent station naming and clean layout symmetry across Arabic RTL and English LTR modes.",
         "learnings": "Utility apps succeed on speed to answer; every extra tap between opening the app and seeing the route is friction.",
@@ -209,7 +201,7 @@
       "slug": "boslah",
       "title": "Boslah",
       "tagline": "Collaborative tourism companion combining interactive maps, offline resilience, and an AI travel chatbot.",
-      "status": "Team Project",
+      "status": "Completed",
       "domain": "Tourism & Travel Tech",
       "ambientColor": "#DF6B47",
       "stack": [
@@ -246,26 +238,26 @@
           "label": "Favorites"
         },
         {
-          "src": "assets/images/projects/boslah/login.png",
-          "alt": "Boslah login screen",
-          "label": "Login"
-        },
-        {
           "src": "assets/images/projects/boslah/profile.png",
           "alt": "Boslah user profile screen",
           "label": "Profile"
+        },
+        {
+          "src": "assets/images/projects/boslah/login.png",
+          "alt": "Boslah login screen",
+          "label": "Login"
         }
       ],
       "story": {
         "problem": "Travelers struggle to explore unfamiliar destinations due to scattered travel information, difficulty finding nearby attractions, and limited internet connectivity. Boslah simplifies the travel experience through interactive maps, nearby destination discovery, offline access, and AI-powered travel assistance.",
-         "decision": "Paired map-based discovery and trip scheduling with an AI chatbot and offline caching for essential travel data.",
+        "decision": "Paired map-based discovery and trip scheduling with an AI chatbot and offline caching for essential travel data.",
         "craft": "Collaborated across team-developed Flutter modules with clear API boundaries and graceful online-to-offline transitions."
       },
       "links": [
         {
           "label": "GitHub",
-            "url": "https://github.com/yousefa7med/Boslah_app",
-      "status": "ready"
+          "url": "https://github.com/yousefa7med/Boslah_app",
+          "status": "ready"
         }
       ],
       "caseStudy": {
@@ -273,13 +265,11 @@
         "problem": "Travelers struggle to explore unfamiliar destinations due to scattered travel information, difficulty finding nearby attractions, and limited internet connectivity. Boslah simplifies the travel experience through interactive maps, nearby destination discovery, offline access, and AI-powered travel assistance.",
         "targetUsers": "Tourists and travelers seeking guided discovery alongside dependable offline access.",
         "role": "Led the development team, reviewed and approved code pushes, managed branch merging and resolved Git conflicts. Also contributed as a Flutter Developer, implementing application features, integrating APIs, and building responsive UI components.",
-
         "designApproach": "Balanced rich map exploration with an approachable conversational interface so neither feature crowds out the other.",
         "challenges": "Synchronizing team-developed modules and handling transitions between online AI/API features and offline cached states gracefully.",
         "learnings": "Clear API contracts and modular Flutter feature boundaries are essential when multiple developers ship interconnected capabilities.",
         "outcome": null
       }
     }
- 
   ]
 }

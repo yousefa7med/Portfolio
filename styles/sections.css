@@ -493,11 +493,14 @@
   position: relative;
 }
 
-.phone-mockup__screen img {
+.phone-rig img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 340px;
+  height: auto;
+  object-fit: contain;
   object-position: top center;
+  border-radius: var(--radius-md);
+  display: block;
 }
 
 .cover-stage {
