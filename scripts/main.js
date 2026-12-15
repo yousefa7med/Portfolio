@@ -1,16 +1,16 @@
 import { loadPortfolioData } from './data-loader.js';
 import { initTheme } from './theme.js';
 import { initNavigation } from './navigation.js';
+import { initHeroScene } from './hero-scene.js';
 import { initMotion } from './motion.js';
-import { initCaseStudyDialog } from './case-study.js';
 import {
   renderNavigation,
   renderHero,
-  renderPhilosophy,
-  renderProjects,
+  renderAbout,
   renderCapabilities,
+  renderProjects,
+  renderEngineering,
   renderExperience,
-  renderEducationAndCertifications,
   renderContact
 } from './renderers.js';
 
@@ -25,16 +25,15 @@ async function bootstrap() {
   renderNavigation(data.navigation);
   initNavigation();
 
-  const { openDialog } = initCaseStudyDialog();
-
   renderHero(data.profile);
-  renderPhilosophy(data.philosophy);
-  renderProjects(data.projects, openDialog);
+  renderAbout(data.profile);
   renderCapabilities(data.skills);
-  renderExperience(data.experience);
-  renderEducationAndCertifications(data.education, data.certifications);
-  renderContact(data.contact, data.social);
+  renderProjects(data.projects);
+  renderEngineering(data.skills);
+  renderExperience(data.experience, data.education, data.certifications);
+  renderContact(data.contact, data.social, data.navigation);
 
+  initHeroScene();
   initMotion();
 }
 

@@ -14,7 +14,7 @@
   ],
   "themeToggle": {
     "label": "Toggle color theme",
-    "lightLabel": "Paper",
-    "darkLabel": "Ink"
+    "lightLabel": "Light",
+    "darkLabel": "Dark"
   }
 }

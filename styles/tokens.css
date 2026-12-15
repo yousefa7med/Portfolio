@@ -1,16 +1,17 @@
 :root {
-  /* Core Palette */
-  --palette-warm-paper: #F2EFE8;
-  --palette-warm-paper-deep: #E7E2D6;
-  --palette-ink-black: #171918;
-  --palette-ink-elevated: #202321;
-  --palette-vermilion: #E85D3F;
-  --palette-vermilion-ink: #B4381E;
-  --palette-vermilion-bright: #FF785A;
-  --palette-sage-lime: #D7DEB8;
-  --palette-sage-lime-dark: #2A3022;
-  --palette-dusty-blue: #B8C9D5;
-  --palette-dusty-blue-dark: #1E2830;
+  /* Digital Architect Core Palette */
+  --palette-velvet-charcoal: #0E0E10;
+  --palette-warm-ink: #18181B;
+  --palette-warm-ink-elevated: #222227;
+  --palette-coral-vermilion: #FF5436;
+  --palette-coral-ink-dark: #FF6E54;
+  --palette-coral-ink-light: #C63318;
+  --palette-electric-cyan: #22D3EE;
+  --palette-electric-cyan-light: #0E7490;
+  --palette-acid-lime: #C8F169;
+  --palette-acid-lime-light: #4D7C0F;
+  --palette-bone: #F4F1EA;
+  --palette-bone-muted: #E8E3D8;
   --palette-white: #FFFFFF;
 
   /* Typography */
@@ -19,13 +20,14 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Fluid Type Scale */
-  --text-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
-  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
-  --text-base: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
-  --text-lg: clamp(1.125rem, 1.04rem + 0.42vw, 1.375rem);
-  --text-xl: clamp(1.375rem, 1.18rem + 0.95vw, 1.875rem);
-  --text-2xl: clamp(1.75rem, 1.38rem + 1.8vw, 2.75rem);
-  --text-display: clamp(2.5rem, 1.55rem + 4.4vw, 5.5rem);
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.04rem + 0.38vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.18rem + 0.9vw, 1.875rem);
+  --text-2xl: clamp(1.75rem, 1.38rem + 1.6vw, 2.75rem);
+  --text-3xl: clamp(2.125rem, 1.55rem + 2.5vw, 3.625rem);
+  --text-display: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
 
   /* Fluid Spacing */
   --space-1: 0.25rem;
@@ -35,26 +37,27 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-  --space-9: clamp(5rem, 3.5rem + 6vw, 9rem);
+  --space-8: clamp(3.5rem, 2.5rem + 4vw, 6.25rem);
+  --space-9: clamp(4.75rem, 3.25rem + 5.5vw, 8.5rem);
 
   /* Layout */
   --container-max: 84rem;
   --gutter: clamp(1rem, 3vw, 2.5rem);
   --header-height: 4.5rem;
   --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
 
   /* Z-index */
   --z-base: 1;
-  --z-sticky: 20;
-  --z-drawer: 40;
-  --z-dialog: 60;
+  --z-sticky: 30;
+  --z-drawer: 50;
   --z-skip: 100;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 180ms;
   --duration-base: 340ms;
-  --duration-slow: 620ms;
+  --duration-slow: 640ms;
 }

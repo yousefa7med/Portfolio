@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — Youssef Ahmed Portfolio</title>
+  <meta name="description" content="Detailed Flutter &amp; product engineering case study by Youssef Ahmed.">
+  <meta name="author" content="Youssef Ahmed">
+  <meta name="theme-color" content="#0E0E10">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('ya-portfolio-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top" data-header>
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html#top" aria-label="Youssef Ahmed — Home">
+        <span class="brand-mark__symbol" aria-hidden="true">Y/A</span>
+        <span class="brand-mark__name" data-brand-name>Youssef Ahmed</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list" data-nav-list></ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-label="Toggle color theme"
+          aria-pressed="true"
+        >
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__text" data-theme-label>Dark</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          data-menu-toggle
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list" data-mobile-nav-list></ul>
+    </nav>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container" data-case-page-mount>
+      <p class="loading-state">Loading case study…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner" data-footer-mount>
+      <p class="site-footer__copy">Youssef Ahmed — From Problems to Digital Solutions.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/case-study-page.js"></script>
+</body>
+</html>

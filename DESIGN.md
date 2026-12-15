@@ -1,25 +1,24 @@
 # DESIGN.md — Youssef Ahmed Portfolio Design System
 
-> **Visual World:** Creative Editorial × Modern Product Design × Technical Craftsmanship  
-> **Impeccable Mode:** Experience (work leads, chrome recedes)  
+> **Visual Direction:** THE DIGITAL ARCHITECT — Editorial × Spatial × Interactive  
+> **Default Theme:** Dark (`Velvet Charcoal`) with full Light (`Bone`) theme support  
 > **Source of Truth:** `styles/tokens.css` & `styles/themes.css`
 
 ---
 
 ## 1. Color System
 
-| Token | Light (`Warm Paper`) | Dark (`Ink Black`) | Role |
+| Token | Dark (`#0E0E10` default) | Light (`#F4F1EA`) | Role |
 |---|---|---|---|
-| `--bg-page` | `#F2EFE8` | `#171918` | Primary canvas |
-| `--bg-surface` | `#FFFFFF` | `#202321` | Elevated project plate |
-| `--bg-surface-muted` | `#E7E2D6` | `#282C29` | Placeholder & subtle control hover |
-| `--bg-surface-sage` | `#D7DEB8` | `#2A3022` | Editorial accent surface (Go Metro) |
-| `--bg-surface-blue` | `#B8C9D5` | `#1E2830` | Technical accent surface (KIRA) |
-| `--bg-surface-ink` | `#171918` | `#0F1110` | High-contrast surface (Boslah, Contact) |
-| `--text-primary` | `#171918` | `#F2EFE8` | Primary headings & body copy |
-| `--text-secondary` | `#3E4340` | `#C4C1B8` | Supporting copy & metadata |
-| `--accent-primary` | `#E85D3F` | `#E85D3F` | Primary Vermilion action & brand accent |
-| `--accent-ink` | `#B4381E` | `#FF785A` | WCAG AA accessible text/link accent |
+| `--bg-page` | `#0E0E10` (Velvet Charcoal) | `#F4F1EA` (Bone) | Primary canvas |
+| `--bg-surface` | `#18181B` (Warm Ink) | `#FFFFFF` | Elevated cards, Bento & project stages |
+| `--bg-surface-elevated` | `#222227` | `#E8E3D8` | Nested controls & hover surfaces |
+| `--text-primary` | `#F4F1EA` (Bone) | `#0E0E10` (Velvet Charcoal) | Primary headings & body copy |
+| `--text-secondary` | `#B6B3AC` | `#46464D` | Supporting copy & metadata |
+| `--accent-coral` | `#FF5436` (Coral Vermilion) | `#FF5436` | Primary branding accent & CTAs |
+| `--accent-coral-ink` | `#FF6E54` | `#C63318` | WCAG 2.2 AA accessible link/label ink |
+| `--accent-cyan` | `#22D3EE` (Electric Cyan) | `#0E7490` | Technical visualizations & architecture nodes |
+| `--accent-lime` | `#C8F169` (Acid Lime) | `#C8F169` | Sparingly for interactive highlights |
 
 ---
 
@@ -27,23 +26,14 @@
 
 - **Display (`--font-display`):** `Space Grotesk` (`500`, `600`, `700`), tight tracking (`-0.025em` to `-0.035em`), `text-wrap: balance`.
 - **Body (`--font-body`):** `Inter` (`400`, `500`, `600`), `1.6` line-height, `68ch` max measure.
-- **Technical Metadata (`--font-mono`):** `IBM Plex Mono` (`400`, `500`), `tabular-nums`, used for dimensions, dates, pending states, and architectural notes.
-
-Fluid scale via `clamp()` from `--text-xs` (`0.75rem–0.8125rem`) up to `--text-display` (`2.5rem–5.5rem`).
+- **Technical Metadata (`--font-mono`):** `IBM Plex Mono` (`400`, `500`), `tabular-nums`, used for technical labels, indices, and architectural metadata.
 
 ---
 
-## 3. Layout & Composition
+## 3. Architecture & Interactive Patterns
 
-- **Container:** `max-width: 84rem` (`1344px`), fluid horizontal gutter `clamp(1rem, 3vw, 2.5rem)`.
-- **Hero:** Asymmetrical 2-column split (`1.35fr / 0.85fr` on desktop) with a 3-column metadata strip and `4:5` portrait plate.
-- **Philosophy:** Sticky intro (`0.85fr`) paired with a hairline-ruled 4-principle list (`1.35fr`).
-- **Selected Work:** Four distinct project compositions (`editorial-lead`, `split-technical`, `offset-transit`, `editorial-dual`), each with an authored SVG architectural schematic in placeholder mode.
-- **Case Study Dialog:** Slide-over editorial drawer (`min(100%, 58rem)`) with keyboard focus trapping, `Escape` dismissal, and focus restoration.
-
----
-
-## 4. Motion & Accessibility
-
-- **Motion:** Exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), GPU-composited `transform` and `opacity` only. Content remains visible by default (`opacity: 1`) to avoid blank scroll voids; `@media (prefers-reduced-motion: reduce)` disables non-essential transitions.
-- **Accessibility:** WCAG 2.2 AA contrast in both themes, `44px × 44px` minimum touch targets, semantic HTML5 landmarks, skip-to-content link, and `:focus-visible` outlines.
+- **Hero:** Full-viewport split with oversized kinetic typography, layered `4:5` portrait plate, floating technical chips, and a restrained Three.js spatial particle/node field (`scripts/hero-scene.js`) with WebGL fallback.
+- **Capabilities:** Asymmetrical 12-column Bento Grid (`styles/sections.css`).
+- **Projects:** Dedicated visual stages for **Inventra**, **KIRA**, **Boslah**, and **Go Metro** with project-specific ambient color, interactive **Problem → Decision → Craft** tabs, CSS 3D-tilting smartphone mockups, horizontal screenshot carousels, and dedicated `project.html?slug=<slug>` case-study pages (`scripts/case-study-page.js`).
+- **Engineering Approach:** Interactive node diagram & live inspector panel (`#engineering`) using Electric Cyan.
+- **Motion:** GSAP + ScrollTrigger reveals (`scripts/motion.js`) with `@media (prefers-reduced-motion: reduce)` guards.

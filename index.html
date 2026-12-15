@@ -1,37 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Youssef Ahmed — Flutter Developer &amp; Product-Minded Software Engineer</title>
-  <meta name="description" content="From Problems to Digital Solutions. Personal portfolio of Youssef Ahmed — Flutter Developer and product-minded Software Engineer building thoughtful digital products.">
+  <meta name="description" content="From Problems to Digital Solutions. Personal portfolio of Youssef Ahmed — Flutter Developer and product-minded Software Engineer building practical, user-focused digital products.">
   <meta name="author" content="Youssef Ahmed">
-  <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171918" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0E0E10">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Youssef Ahmed — From Problems to Digital Solutions">
-  <meta property="og:description" content="Flutter Developer and product-minded Software Engineer combining product thinking, user-centered design, and solid engineering.">
+  <meta property="og:description" content="Flutter Developer &amp; Product-minded Software Engineer building practical, user-focused digital products.">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Youssef Ahmed — From Problems to Digital Solutions">
-  <meta name="twitter:description" content="Flutter Developer and product-minded Software Engineer.">
+  <meta name="twitter:description" content="Flutter Developer &amp; Product-minded Software Engineer.">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
-  <!-- Pre-paint theme initialization to prevent Flash of Wrong Theme (FOWT) -->
+  <!-- Pre-paint theme initialization (Dark default, prevents FOWT) -->
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('ya-portfolio-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersDark ? 'dark' : 'light');
+        var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
@@ -63,10 +61,10 @@
           class="theme-toggle"
           data-theme-toggle
           aria-label="Toggle color theme"
-          aria-pressed="false"
+          aria-pressed="true"
         >
           <span class="theme-toggle__dot" aria-hidden="true"></span>
-          <span class="theme-toggle__text" data-theme-label>Ink</span>
+          <span class="theme-toggle__text" data-theme-label>Dark</span>
         </button>
 
         <button
@@ -91,33 +89,38 @@
   </div>
 
   <main id="main-content" tabindex="-1">
-    <section class="section hero" id="hero" aria-labelledby="hero-heading">
-      <div class="container" data-hero-mount>
-        <p class="loading-state">Loading portfolio…</p>
+    <section class="section section--hero" id="hero" aria-labelledby="hero-heading">
+      <div class="hero-stage">
+        <div class="hero-canvas-wrap" aria-hidden="true">
+          <canvas class="hero-canvas" data-hero-canvas></canvas>
+        </div>
+        <div class="container" data-hero-mount>
+          <p class="loading-state">Loading portfolio…</p>
+        </div>
       </div>
     </section>
 
-    <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-heading">
-      <div class="container" data-philosophy-mount></div>
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container" data-about-mount></div>
     </section>
 
-    <section class="section projects" id="projects" aria-labelledby="projects-heading">
-      <div class="container" data-projects-mount></div>
-    </section>
-
-    <section class="section capabilities" id="capabilities" aria-labelledby="capabilities-heading">
+    <section class="section" id="capabilities" aria-labelledby="capabilities-heading">
       <div class="container" data-capabilities-mount></div>
     </section>
 
-    <section class="section experience" id="experience" aria-labelledby="experience-heading">
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container" data-projects-mount></div>
+    </section>
+
+    <section class="section" id="engineering" aria-labelledby="engineering-heading">
+      <div class="container" data-engineering-mount></div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container" data-experience-mount></div>
     </section>
 
-    <section class="section education" id="education" aria-labelledby="education-heading">
-      <div class="container" data-education-mount></div>
-    </section>
-
-    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+    <section class="section" id="contact" aria-labelledby="contact-heading">
       <div class="container" data-contact-mount></div>
     </section>
   </main>
@@ -128,36 +131,9 @@
     </div>
   </footer>
 
-  <!-- Case Study Dialog -->
-  <div
-    class="case-dialog-backdrop"
-    id="case-study-dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="case-dialog-title"
-    hidden
-    data-case-dialog
-  >
-    <div class="case-dialog" role="document" data-case-panel>
-      <header class="case-dialog__header">
-        <div class="case-dialog__title-wrap">
-          <h2 class="case-dialog__title" id="case-dialog-title" data-case-title></h2>
-          <p class="case-dialog__meta" data-case-meta></p>
-        </div>
-        <button
-          type="button"
-          class="case-dialog__close"
-          data-case-close
-          aria-label="Close case study"
-        >
-          <span aria-hidden="true">&times;</span>
-          <span class="case-dialog__close-label">Close</span>
-        </button>
-      </header>
-      <div class="case-dialog__body" data-case-body tabindex="0"></div>
-    </div>
-  </div>
-
+  <!-- GSAP & ScrollTrigger (with graceful fallback in motion.js if unavailable) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script type="module" src="scripts/main.js"></script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 const DATA_FILES = {
   profile: 'data/profile.json',
   navigation: 'data/navigation.json',
-  philosophy: 'data/philosophy.json',
   projects: 'data/projects.json',
   skills: 'data/skills.json',
   experience: 'data/experience.json',

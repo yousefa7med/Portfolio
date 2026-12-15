@@ -5,516 +5,710 @@ function el(tag, className, text) {
   return node;
 }
 
-function createSectionHeader(title, lead, headingId) {
-  const header = el('header', 'section-header');
-  header.setAttribute('data-reveal', '');
-  const h2 = el('h2', 'section-header__title', title);
-  if (headingId) h2.id = headingId;
-  header.appendChild(h2);
-
-  if (lead) {
-    header.appendChild(el('p', 'section-header__lead', lead));
-  }
-  return header;
-}
-
-function createProjectSchematic(slug) {
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 240 140');
+function createArrowIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('viewBox', '0 0 16 16');
   svg.setAttribute('fill', 'none');
   svg.setAttribute('aria-hidden', 'true');
-
-  if (slug === 'inventra') {
-    svg.innerHTML = `
-      <rect x="20" y="20" width="76" height="100" rx="4" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="34" y1="42" x2="82" y2="42" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="34" y1="60" x2="74" y2="60" stroke="currentColor" stroke-width="1.5"/>
-      <line x1="34" y1="78" x2="66" y2="78" stroke="#E85D3F" stroke-width="2"/>
-      <rect x="128" y="34" width="92" height="72" rx="4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <circle cx="174" cy="70" r="18" stroke="#E85D3F" stroke-width="2"/>
-      <path d="M96 70H128" stroke="currentColor" stroke-width="1.5"/>
-    `;
-  } else if (slug === 'kira') {
-    svg.innerHTML = `
-      <rect x="24" y="24" width="192" height="92" rx="4" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M44 92L78 62L114 76L154 42L196 54" stroke="#E85D3F" stroke-width="2.2"/>
-      <circle cx="78" cy="62" r="4" fill="currentColor"/>
-      <circle cx="154" cy="42" r="4" fill="#E85D3F"/>
-      <line x1="44" y1="100" x2="196" y2="100" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
-    `;
-  } else if (slug === 'go-metro') {
-    svg.innerHTML = `
-      <line x1="28" y1="44" x2="212" y2="44" stroke="currentColor" stroke-width="2"/>
-      <line x1="28" y1="96" x2="212" y2="96" stroke="currentColor" stroke-width="2"/>
-      <line x1="88" y1="22" x2="152" y2="118" stroke="#E85D3F" stroke-width="2.2"/>
-      <circle cx="64" cy="44" r="6" fill="currentColor"/>
-      <circle cx="102" cy="44" r="7" fill="#E85D3F"/>
-      <circle cx="138" cy="96" r="7" fill="#E85D3F"/>
-      <circle cx="182" cy="96" r="6" fill="currentColor"/>
-    `;
-  } else if (slug === 'boslah') {
-    svg.innerHTML = `
-      <circle cx="120" cy="70" r="46" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="120" cy="70" r="24" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <polygon points="120,34 132,70 120,106 108,70" stroke="#E85D3F" stroke-width="1.8" fill="none"/>
-      <circle cx="120" cy="70" r="4" fill="#E85D3F"/>
-    `;
-  } else {
-    svg.innerHTML = `
-      <rect x="48" y="18" width="144" height="104" rx="4" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="120" cy="58" r="22" stroke="#E85D3F" stroke-width="1.8"/>
-      <path d="M84 108C84 88 156 88 156 108" stroke="currentColor" stroke-width="1.5"/>
-    `;
-  }
-
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M3.5 8h9m0 0L9 4.5M12.5 8 9 11.5');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-width', '1.5');
+  path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(path);
   return svg;
 }
 
-export function createMediaFrame(media, { variant = 'wide', slug = 'portrait', eager = false } = {}) {
-  const frame = el('figure', `media-frame media-frame--${variant}`);
-
-  function renderPlaceholder() {
-    frame.innerHTML = '';
-    const placeholder = el('div', 'media-placeholder');
-    const meta = el('div', 'media-placeholder__meta');
-    meta.appendChild(el('span', '', media?.width && media?.height ? `${media.width} × ${media.height}` : 'Asset Slot'));
-    meta.appendChild(el('span', 'status-badge status-badge--pending', 'Asset Pending'));
-
-    const graphic = el('div', 'media-placeholder__graphic');
-    graphic.appendChild(createProjectSchematic(slug));
-
-    const caption = el(
-      'figcaption',
-      'media-placeholder__caption',
-      media?.caption || media?.placeholderNote || media?.alt || 'Visual asset pending upload'
-    );
-
-    placeholder.append(meta, graphic, caption);
-    frame.appendChild(placeholder);
-  }
-
-  if (media?.status === 'ready' && media?.src) {
-    const img = el('img', 'media-frame__img');
-    img.src = media.src;
-    img.alt = media.alt || '';
-    if (media.width) img.width = media.width;
-    if (media.height) img.height = media.height;
-    img.loading = eager ? 'eager' : 'lazy';
-    img.decoding = 'async';
-    img.addEventListener('error', renderPlaceholder, { once: true });
-    frame.appendChild(img);
-  } else {
-    renderPlaceholder();
-  }
-
-  return frame;
-}
-
-export function renderNavigation(navData) {
-  if (!navData) return;
-  const brandName = document.querySelector('[data-brand-name]');
-  if (brandName && navData.brand?.name) {
-    brandName.textContent = navData.brand.name;
-  }
-
+export function renderNavigation(navigation, { prefixHref = '' } = {}) {
   const desktopList = document.querySelector('[data-nav-list]');
   const mobileList = document.querySelector('[data-mobile-nav-list]');
-  const items = Array.isArray(navData.items) ? navData.items : [];
+  const brandName = document.querySelector('[data-brand-name]');
 
-  if (desktopList) {
-    desktopList.innerHTML = '';
+  if (brandName && navigation?.brand?.name) {
+    brandName.textContent = navigation.brand.name;
+  }
+
+  const items = navigation?.items || [];
+
+  function populate(container, linkClass) {
+    if (!container) return;
+    container.innerHTML = '';
     items.forEach((item) => {
-      const li = el('li');
-      const a = el('a', 'site-nav__link', item.label);
-      a.href = item.href;
+      const li = document.createElement('li');
+      const a = el('a', linkClass, item.label);
+      const href = item.href.startsWith('#') ? `${prefixHref}${item.href}` : item.href;
+      a.href = href;
       li.appendChild(a);
-      desktopList.appendChild(li);
+      container.appendChild(li);
     });
   }
 
-  if (mobileList) {
-    mobileList.innerHTML = '';
-    items.forEach((item) => {
-      const li = el('li');
-      const a = el('a', 'mobile-drawer__link', item.label);
-      a.href = item.href;
-      li.appendChild(a);
-      mobileList.appendChild(li);
-    });
-  }
+  populate(desktopList, 'site-nav__link');
+  populate(mobileList, 'mobile-drawer__link');
 }
 
 export function renderHero(profile) {
   const mount = document.querySelector('[data-hero-mount]');
-  if (!mount) return;
+  if (!mount || !profile) return;
   mount.innerHTML = '';
 
-  if (!profile) {
-    mount.appendChild(el('p', 'error-state', 'Profile data could not be loaded.'));
-    return;
-  }
-
   const grid = el('div', 'hero-grid');
-  const copyCol = el('div', 'hero__copy');
-  copyCol.setAttribute('data-reveal', '');
 
-  const h1 = el('h1', 'hero__headline', profile.headline);
+  // Left Column: Editorial Headline + CTAs
+  const content = el('div', 'hero__content');
+  content.appendChild(el('p', 'hero__role', profile.role));
+
+  const h1 = el('h1', 'hero__title');
   h1.id = 'hero-heading';
-  copyCol.appendChild(h1);
+  const words = (profile.headline || 'From Problems to Digital Solutions.').split(' ');
+  words.forEach((word, index) => {
+    const line = el('span', 'hero__title-line');
+    const span = el('span', 'hero__title-word', index < words.length - 1 ? `${word} ` : word);
+    line.appendChild(span);
+    h1.appendChild(line);
+  });
+  content.appendChild(h1);
 
-  if (profile.supportingStatement) {
-    copyCol.appendChild(el('p', 'hero__statement', profile.supportingStatement));
-  }
+  content.appendChild(el('p', 'hero__description', profile.supportingStatement));
 
   const actions = el('div', 'hero__actions');
-  const workBtn = el('a', 'btn btn--primary', 'Explore Selected Work');
-  workBtn.href = '#projects';
-  const contactBtn = el('a', 'btn btn--secondary', 'Get in Touch');
-  contactBtn.href = '#contact';
-  actions.append(workBtn, contactBtn);
-  copyCol.appendChild(actions);
+  const exploreBtn = el('a', 'btn btn--primary', 'Explore Projects');
+  exploreBtn.href = '#projects';
+  exploreBtn.appendChild(createArrowIcon());
+  actions.appendChild(exploreBtn);
 
-  const metaBar = el('dl', 'hero__meta-bar');
-  const roleItem = el('div', 'hero__meta-item');
-  roleItem.append(el('dt', 'hero__meta-label', 'Positioning'), el('dd', 'hero__meta-value', profile.role));
-  metaBar.appendChild(roleItem);
+  if (profile.resume?.status === 'ready' && profile.resume?.href) {
+    const resumeBtn = el('a', 'btn btn--secondary', profile.resume.label || 'Download Resume');
+    resumeBtn.href = profile.resume.href;
+    resumeBtn.setAttribute('download', '');
+    actions.appendChild(resumeBtn);
+  }
+  content.appendChild(actions);
 
-  if (Array.isArray(profile.editorialNotes)) {
-    profile.editorialNotes.forEach((note) => {
-      const item = el('div', 'hero__meta-item');
-      item.append(el('dt', 'hero__meta-label', note.label), el('dd', 'hero__meta-value', note.value));
-      metaBar.appendChild(item);
+  const scrollLink = el('a', 'hero__scroll');
+  scrollLink.href = '#about';
+  const scrollLine = el('span', 'hero__scroll-line');
+  scrollLine.setAttribute('aria-hidden', 'true');
+  scrollLine.appendChild(el('span', 'hero__scroll-dot'));
+  scrollLink.appendChild(scrollLine);
+  scrollLink.appendChild(el('span', '', 'Scroll to explore'));
+  content.appendChild(scrollLink);
+
+  // Right Column: Layered Portrait + Floating Chips
+  const portraitStage = el('div', 'hero__portrait-stage');
+  const spotlight = el('div', 'hero__spotlight');
+  spotlight.setAttribute('aria-hidden', 'true');
+  portraitStage.appendChild(spotlight);
+
+  const frame = el('div', 'hero__portrait-frame');
+  if (profile.portrait?.status === 'ready' && profile.portrait?.src) {
+    const img = document.createElement('img');
+    img.src = profile.portrait.src;
+    img.alt = profile.portrait.alt || profile.name;
+    img.width = profile.portrait.width || 1200;
+    img.height = profile.portrait.height || 1600;
+    img.decoding = 'async';
+    img.fetchPriority = 'high';
+    img.addEventListener('error', () => {
+      frame.innerHTML = '';
+      frame.appendChild(el('div', 'blueprint-fallback', 'Portrait asset unavailable'));
     });
+    frame.appendChild(img);
+  } else {
+    frame.appendChild(el('div', 'blueprint-fallback', 'Portrait pending'));
   }
-  copyCol.appendChild(metaBar);
+  portraitStage.appendChild(frame);
 
-  const visualCol = el('div', 'hero__visual');
-  visualCol.setAttribute('data-reveal', '');
-  visualCol.appendChild(createMediaFrame(profile.portrait, { variant: 'portrait', slug: 'portrait', eager: true }));
-
-  if (profile.availability?.label) {
-    const avail = el('p', 'mono', profile.availability.label);
-    avail.style.fontSize = 'var(--text-xs)';
-    avail.style.color = 'var(--text-secondary)';
-    visualCol.appendChild(avail);
+  if (Array.isArray(profile.floatingChips) && profile.floatingChips.length) {
+    const ring = el('div', 'hero__chip-ring');
+    profile.floatingChips.forEach((chipText, idx) => {
+      const chipClass = idx === 1 ? 'chip chip--cyan hero__floating-chip' : 'chip hero__floating-chip';
+      ring.appendChild(el('span', chipClass, chipText));
+    });
+    portraitStage.appendChild(ring);
   }
 
-  grid.append(copyCol, visualCol);
+  grid.appendChild(content);
+  grid.appendChild(portraitStage);
   mount.appendChild(grid);
 }
 
-export function renderPhilosophy(philosophy) {
-  const mount = document.querySelector('[data-philosophy-mount]');
-  if (!mount) return;
+export function renderAbout(profile) {
+  const mount = document.querySelector('[data-about-mount]');
+  const about = profile?.about;
+  if (!mount || !about) return;
   mount.innerHTML = '';
-  if (!philosophy) return;
 
-  const layout = el('div', 'philosophy-layout');
-  const intro = el('div');
-  intro.setAttribute('data-reveal', '');
-  const h2 = el('h2', 'section-header__title', philosophy.title);
-  h2.id = 'philosophy-heading';
-  intro.appendChild(h2);
-  if (philosophy.lead) {
-    const lead = el('p', 'section-header__lead', philosophy.lead);
-    lead.style.marginTop = 'var(--space-4)';
-    intro.appendChild(lead);
-  }
+  const grid = el('div', 'about-grid');
 
-  const list = el('ol', 'philosophy-list');
-  (philosophy.principles || []).forEach((principle) => {
-    const li = el('li', 'philosophy-item');
-    li.setAttribute('data-reveal', '');
-    li.appendChild(el('h3', 'philosophy-item__title', principle.title));
-    li.appendChild(el('p', 'philosophy-item__summary', principle.summary));
-    if (principle.practice) {
-      li.appendChild(el('p', 'philosophy-item__practice', `In practice: ${principle.practice}`));
-    }
-    list.appendChild(li);
+  const intro = el('div', 'about__intro');
+  const heading = el('h2', 'about__title', about.title);
+  heading.id = 'about-heading';
+  intro.appendChild(heading);
+  intro.appendChild(el('p', 'about__lead', about.lead));
+
+  const pillars = el('div', 'about__pillars');
+  (about.pillars || []).forEach((pillar) => {
+    const row = el('article', 'about-pillar');
+    row.appendChild(el('span', 'about-pillar__label', pillar.label));
+    const body = el('div');
+    body.appendChild(el('h3', 'about-pillar__title', pillar.title));
+    body.appendChild(el('p', 'about-pillar__detail', pillar.detail));
+    row.appendChild(body);
+    pillars.appendChild(row);
   });
 
-  layout.append(intro, list);
-  mount.appendChild(layout);
+  grid.appendChild(intro);
+  grid.appendChild(pillars);
+  mount.appendChild(grid);
 }
 
-export function renderProjects(projectsData, onOpenCaseStudy) {
-  const mount = document.querySelector('[data-projects-mount]');
-  if (!mount) return;
+export function renderCapabilities(skills) {
+  const mount = document.querySelector('[data-capabilities-mount]');
+  if (!mount || !skills) return;
   mount.innerHTML = '';
-  if (!projectsData) return;
 
-  mount.appendChild(createSectionHeader(projectsData.title, projectsData.lead, 'projects-heading'));
+  const header = el('div', 'section-header');
+  const title = el('h2', 'section-header__title', skills.title || 'Capabilities');
+  title.id = 'capabilities-heading';
+  header.appendChild(title);
+  header.appendChild(el('p', 'section-header__lead', skills.lead));
+  mount.appendChild(header);
 
-  const stack = el('div', 'projects-stack');
-  (projectsData.projects || []).forEach((project) => {
-    const compositionClass = project.composition ? `project-feature--${project.composition}` : '';
-    const accentClass = project.accent ? `project-feature--${project.accent}` : '';
-    const article = el('article', `project-feature ${compositionClass} ${accentClass}`.trim());
-    article.setAttribute('data-reveal', '');
+  const grid = el('div', 'bento-grid');
+  (skills.bento || []).forEach((item, index) => {
+    const spanClass = item.span === 'wide'
+      ? 'bento-card--wide'
+      : item.span === 'tall'
+        ? 'bento-card--tall'
+        : 'bento-card--standard';
 
-    const content = el('div', 'project-feature__content');
+    const card = el('article', `bento-card ${spanClass}`);
 
-    const top = el('div', 'project-feature__top');
-    top.appendChild(el('span', 'project-feature__domain', project.domain || 'Product'));
-    if (project.status) {
-      const badgeClass = project.status === 'Ongoing' ? 'status-badge status-badge--accent' : 'status-badge';
-      top.appendChild(el('span', badgeClass, project.status));
+    const top = el('div', 'bento-card__top');
+    top.appendChild(el('span', 'bento-card__tag', item.tag));
+    top.appendChild(el('span', 'bento-card__index', String(index + 1).padStart(2, '0')));
+    card.appendChild(top);
+
+    const body = el('div');
+    body.appendChild(el('h3', 'bento-card__title', item.title));
+    body.appendChild(el('p', 'bento-card__desc', item.description));
+    card.appendChild(body);
+
+    if (Array.isArray(item.details) && item.details.length) {
+      const tags = el('ul', 'tag-list');
+      item.details.forEach((detail) => {
+        const li = document.createElement('li');
+        li.appendChild(el('span', 'chip', detail));
+        tags.appendChild(li);
+      });
+      card.appendChild(tags);
     }
-    content.appendChild(top);
 
-    content.appendChild(el('h3', 'project-feature__title', project.title));
-    content.appendChild(el('p', 'project-feature__tagline', project.tagline));
+    grid.appendChild(card);
+  });
+
+  mount.appendChild(grid);
+}
+
+function attachPhoneTilt(rig, phone) {
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !rig || !phone) return;
+
+  rig.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const rect = rig.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotateY = (x * 14).toFixed(2);
+    const rotateX = (-y * 12).toFixed(2);
+    phone.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  rig.addEventListener('pointerleave', () => {
+    phone.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+}
+
+export function renderProjects(projectsData) {
+  const mount = document.querySelector('[data-projects-mount]');
+  if (!mount || !projectsData) return;
+  mount.innerHTML = '';
+
+  const header = el('div', 'section-header');
+  const title = el('h2', 'section-header__title', projectsData.title || 'Selected Projects');
+  title.id = 'projects-heading';
+  header.appendChild(title);
+  header.appendChild(el('p', 'section-header__lead', projectsData.lead));
+  mount.appendChild(header);
+
+  const list = el('div', 'projects-list');
+
+  (projectsData.projects || []).forEach((project) => {
+    const stage = el('article', 'project-stage');
+    if (project.ambientColor) {
+      stage.style.setProperty('--project-ambient', project.ambientColor);
+    }
+
+    // Left Column: Narrative + Problem -> Decision -> Craft
+    const info = el('div', 'project-stage__info');
+
+    const meta = el('div', 'project-stage__meta');
+    meta.appendChild(el('span', 'chip chip--lime', project.status));
+    meta.appendChild(el('span', 'project-stage__domain', project.domain));
+    info.appendChild(meta);
+
+    info.appendChild(el('h3', 'project-stage__title', project.title));
+    info.appendChild(el('p', 'project-stage__tagline', project.tagline));
+
+    // Interactive Problem -> Decision -> Craft Tabs
+    if (project.story) {
+      const tabsWrap = el('div', 'story-tabs');
+      const tabList = el('div', 'story-tabs__list');
+      tabList.setAttribute('role', 'tablist');
+      tabList.setAttribute('aria-label', `${project.title} narrative`);
+
+      const panel = el('p', 'story-tab__panel', project.story.problem);
+      panel.setAttribute('role', 'tabpanel');
+
+      const keys = [
+        { key: 'problem', label: 'Problem' },
+        { key: 'decision', label: 'Decision' },
+        { key: 'craft', label: 'Craft' }
+      ];
+
+      keys.forEach(({ key, label }, idx) => {
+        const btn = el('button', 'story-tab', label);
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        btn.addEventListener('click', () => {
+          tabList.querySelectorAll('.story-tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+          btn.setAttribute('aria-selected', 'true');
+          panel.textContent = project.story[key] || '';
+        });
+        tabList.appendChild(btn);
+      });
+
+      tabsWrap.appendChild(tabList);
+      tabsWrap.appendChild(panel);
+      info.appendChild(tabsWrap);
+    }
 
     if (Array.isArray(project.stack) && project.stack.length) {
-      const tags = el('ul', 'tag-list');
-      project.stack.forEach((tech) => tags.appendChild(el('li', 'tag', tech)));
-      content.appendChild(tags);
+      const stackList = el('ul', 'tag-list');
+      project.stack.forEach((tech) => {
+        const li = document.createElement('li');
+        li.appendChild(el('span', 'chip', tech));
+        stackList.appendChild(li);
+      });
+      info.appendChild(stackList);
     }
 
-    const actions = el('div', 'project-feature__actions');
-    const caseBtn = el('button', 'btn btn--primary', 'Read Case Study');
-    caseBtn.type = 'button';
-    caseBtn.addEventListener('click', () => onOpenCaseStudy(project, caseBtn));
-    actions.appendChild(caseBtn);
+    const footer = el('div', 'project-stage__footer');
+    const caseLink = el('a', 'btn btn--primary', 'Read Case Study');
+    caseLink.href = `project.html?slug=${encodeURIComponent(project.slug)}`;
+    caseLink.appendChild(createArrowIcon());
+    footer.appendChild(caseLink);
 
     (project.links || []).forEach((link) => {
-      if (link.status === 'ready' && link.url) {
-        const a = el('a', 'btn btn--secondary', link.label);
-        a.href = link.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        actions.appendChild(a);
+      if (link.url && link.status === 'ready') {
+        const ext = el('a', 'btn btn--ghost', link.label);
+        ext.href = link.url;
+        ext.target = '_blank';
+        ext.rel = 'noopener noreferrer';
+        footer.appendChild(ext);
       } else {
-        const pending = el('span', 'status-badge status-badge--pending', `${link.label}: Pending`);
-        actions.appendChild(pending);
+        footer.appendChild(el('span', 'pending-note', `${link.label}: Pending URL`));
       }
     });
 
-    content.appendChild(actions);
+    info.appendChild(footer);
 
-    const media = el('div', 'project-feature__media');
-    media.appendChild(createMediaFrame(project.cover, { variant: 'wide', slug: project.slug }));
+    // Right Column: 3D Smartphone Mockup + Carousel OR Cover Stage
+    const visual = el('div', 'project-stage__visual');
+    const shots = Array.isArray(project.screenshots) ? project.screenshots : [];
 
-    article.append(content, media);
-    stack.appendChild(article);
-  });
+    if (shots.length > 0) {
+      let activeIndex = 0;
+      const rig = el('div', 'phone-rig');
+      const phone = el('div', 'phone-mockup');
+      const screen = el('div', 'phone-mockup__screen');
 
-  mount.appendChild(stack);
-}
+      const img = document.createElement('img');
+      img.src = shots[0].src;
+      img.alt = shots[0].alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      screen.appendChild(img);
+      phone.appendChild(screen);
+      rig.appendChild(phone);
+      attachPhoneTilt(rig, phone);
+      visual.appendChild(rig);
 
-export function renderCapabilities(skillsData) {
-  const mount = document.querySelector('[data-capabilities-mount]');
-  if (!mount) return;
-  mount.innerHTML = '';
-  if (!skillsData) return;
+      const controls = el('div', 'carousel-controls');
+      const prevBtn = el('button', 'btn--icon', '←');
+      prevBtn.type = 'button';
+      prevBtn.setAttribute('aria-label', `Previous ${project.title} screenshot`);
 
-  mount.appendChild(createSectionHeader(skillsData.title, skillsData.lead, 'capabilities-heading'));
+      const nextBtn = el('button', 'btn--icon', '→');
+      nextBtn.type = 'button';
+      nextBtn.setAttribute('aria-label', `Next ${project.title} screenshot`);
 
-  const grid = el('div', 'capabilities-grid');
-  (skillsData.groups || []).forEach((group) => {
-    const col = el('article', 'capability-col');
-    col.setAttribute('data-reveal', '');
-    col.appendChild(el('h3', 'capability-col__title', group.title));
-    if (group.description) {
-      col.appendChild(el('p', 'capability-col__desc', group.description));
+      const pills = el('div', 'carousel-pills');
+
+      function updateShot(newIndex) {
+        activeIndex = (newIndex + shots.length) % shots.length;
+        img.src = shots[activeIndex].src;
+        img.alt = shots[activeIndex].alt;
+        pills.querySelectorAll('.carousel-pill').forEach((p, idx) => {
+          p.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+        });
+      }
+
+      shots.forEach((shot, idx) => {
+        const pill = el('button', 'carousel-pill', shot.label);
+        pill.type = 'button';
+        pill.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+        pill.addEventListener('click', () => updateShot(idx));
+        pills.appendChild(pill);
+      });
+
+      prevBtn.addEventListener('click', () => updateShot(activeIndex - 1));
+      nextBtn.addEventListener('click', () => updateShot(activeIndex + 1));
+
+      controls.appendChild(prevBtn);
+      controls.appendChild(pills);
+      controls.appendChild(nextBtn);
+      visual.appendChild(controls);
+    } else {
+      const coverStage = el('div', 'cover-stage');
+      const frame = el('div', 'cover-stage__frame');
+      if (project.cover?.status === 'ready' && project.cover?.src) {
+        const img = document.createElement('img');
+        img.src = project.cover.src;
+        img.alt = project.cover.alt || project.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        frame.appendChild(img);
+      } else {
+        frame.appendChild(el('div', 'blueprint-fallback', `${project.title} visual pending`));
+      }
+      coverStage.appendChild(frame);
+
+      if (project.missingScreenshotsNote) {
+        coverStage.appendChild(el('p', 'pending-note', project.missingScreenshotsNote));
+      }
+      visual.appendChild(coverStage);
     }
-    const list = el('ul', 'capability-col__list');
-    (group.items || []).forEach((item) => list.appendChild(el('li', 'capability-col__item', item)));
-    col.appendChild(list);
-    grid.appendChild(col);
-  });
 
-  mount.appendChild(grid);
-}
-
-export function renderExperience(experienceData) {
-  const mount = document.querySelector('[data-experience-mount]');
-  if (!mount) return;
-  mount.innerHTML = '';
-  if (!experienceData) return;
-
-  mount.appendChild(createSectionHeader(experienceData.title, experienceData.lead, 'experience-heading'));
-
-  const list = el('div', 'experience-list');
-  (experienceData.entries || []).forEach((entry) => {
-    const row = el('article', 'experience-row');
-    row.setAttribute('data-reveal', '');
-
-    const meta = el('div', 'experience-row__meta');
-    meta.appendChild(el('h3', 'experience-row__org', entry.organization));
-
-    const badges = el('div', 'experience-row__badges');
-    if (entry.isVolunteer) {
-      badges.appendChild(el('span', 'status-badge status-badge--accent', 'Volunteer Experience'));
-    } else if (entry.type) {
-      badges.appendChild(el('span', 'status-badge', entry.type));
-    }
-    if (entry.period?.label) {
-      const periodClass = entry.period.status === 'pending' ? 'status-badge status-badge--pending' : 'status-badge';
-      badges.appendChild(el('span', periodClass, entry.period.label));
-    }
-    meta.appendChild(badges);
-
-    const body = el('div', 'experience-row__body');
-    body.appendChild(el('h4', 'experience-row__role', entry.role));
-    if (entry.summary) {
-      body.appendChild(el('p', '', entry.summary));
-    }
-    if (Array.isArray(entry.highlights) && entry.highlights.length) {
-      const ul = el('ul', 'experience-row__highlights');
-      entry.highlights.forEach((h) => ul.appendChild(el('li', '', h)));
-      body.appendChild(ul);
-    }
-
-    row.append(meta, body);
-    list.appendChild(row);
+    stage.appendChild(info);
+    stage.appendChild(visual);
+    list.appendChild(stage);
   });
 
   mount.appendChild(list);
 }
 
-export function renderEducationAndCertifications(educationData, certData) {
-  const mount = document.querySelector('[data-education-mount]');
-  if (!mount) return;
+export function renderEngineering(skills) {
+  const mount = document.querySelector('[data-engineering-mount]');
+  const nodes = skills?.engineeringNodes;
+  if (!mount || !Array.isArray(nodes) || !nodes.length) return;
   mount.innerHTML = '';
-  if (!educationData && !certData) return;
 
-  mount.appendChild(
-    createSectionHeader('Education & Certifications', 'Academic foundation and structured engineering programs.', 'education-heading')
+  const header = el('div', 'section-header');
+  const title = el('h2', 'section-header__title', 'Engineering Approach');
+  title.id = 'engineering-heading';
+  header.appendChild(title);
+  header.appendChild(
+    el(
+      'p',
+      'section-header__lead',
+      'Inspect how I structure Flutter codebases—from presentation state to repository contracts and offline-first local persistence.'
+    )
   );
+  mount.appendChild(header);
 
-  const grid = el('div', 'credentials-grid');
+  const lab = el('div', 'architecture-lab');
+  const diagram = el('div', 'architecture-diagram');
+  const nodesGrid = el('div', 'architecture-nodes');
 
-  if (educationData) {
-    const eduBlock = el('div', 'credential-block');
-    eduBlock.setAttribute('data-reveal', '');
-    eduBlock.appendChild(el('h3', 'credential-block__heading', educationData.title || 'Education'));
+  const inspector = el('aside', 'architecture-inspector');
+  inspector.setAttribute('aria-live', 'polite');
 
-    (educationData.entries || []).forEach((entry) => {
-      const item = el('article', 'credential-item');
-      item.appendChild(el('h4', 'credential-item__title', entry.institution));
-      if (entry.focus) item.appendChild(el('p', 'credential-item__sub', entry.focus));
+  const inspLabel = el('span', 'architecture-inspector__label');
+  const inspTitle = el('h3', 'architecture-inspector__title');
+  const inspSummary = el('p', 'architecture-inspector__summary');
+  const inspTags = el('ul', 'tag-list');
 
-      const meta = el('div', 'experience-row__badges');
-      if (entry.degree?.label) {
-        meta.appendChild(
-          el('span', entry.degree.status === 'pending' ? 'status-badge status-badge--pending' : 'status-badge', entry.degree.label)
-        );
-      }
-      if (entry.period?.label) {
-        meta.appendChild(
-          el('span', entry.period.status === 'pending' ? 'status-badge status-badge--pending' : 'status-badge', entry.period.label)
-        );
-      }
-      if (entry.location) meta.appendChild(el('span', 'status-badge', entry.location));
-      item.appendChild(meta);
-      eduBlock.appendChild(item);
+  const inspTop = el('div');
+  inspTop.appendChild(inspLabel);
+  inspTop.appendChild(inspTitle);
+  inspTop.appendChild(inspSummary);
+  inspector.appendChild(inspTop);
+  inspector.appendChild(inspTags);
+
+  function selectNode(node, activeBtn) {
+    nodesGrid.querySelectorAll('.arch-node').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    activeBtn.setAttribute('aria-pressed', 'true');
+    inspLabel.textContent = node.subtitle;
+    inspTitle.textContent = node.label;
+    inspSummary.textContent = node.summary;
+    inspTags.innerHTML = '';
+    (node.concepts || []).forEach((concept) => {
+      const li = document.createElement('li');
+      li.appendChild(el('span', 'chip chip--cyan', concept));
+      inspTags.appendChild(li);
     });
-
-    grid.appendChild(eduBlock);
   }
 
-  if (certData) {
-    const certBlock = el('div', 'credential-block');
-    certBlock.setAttribute('data-reveal', '');
-    certBlock.appendChild(el('h3', 'credential-block__heading', certData.title || 'Certifications'));
+  nodes.forEach((node, index) => {
+    const btn = el('button', 'arch-node');
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+    btn.appendChild(el('span', 'arch-node__subtitle', node.subtitle));
+    btn.appendChild(el('span', 'arch-node__title', node.label));
+    btn.addEventListener('click', () => selectNode(node, btn));
+    nodesGrid.appendChild(btn);
+    if (index === 0) selectNode(node, btn);
+  });
 
-    (certData.entries || []).forEach((entry) => {
-      const item = el('article', 'credential-item');
-      item.appendChild(el('h4', 'credential-item__title', entry.issuer));
-      if (entry.program) item.appendChild(el('p', 'credential-item__sub', entry.program));
-
-      const meta = el('div', 'experience-row__badges');
-      if (entry.credentialName?.label) {
-        meta.appendChild(
-          el(
-            'span',
-            entry.credentialName.status === 'pending' ? 'status-badge status-badge--pending' : 'status-badge',
-            entry.credentialName.label
-          )
-        );
-      }
-      if (entry.date?.label) {
-        meta.appendChild(
-          el('span', entry.date.status === 'pending' ? 'status-badge status-badge--pending' : 'status-badge', entry.date.label)
-        );
-      }
-      item.appendChild(meta);
-      certBlock.appendChild(item);
-    });
-
-    grid.appendChild(certBlock);
-  }
-
-  mount.appendChild(grid);
+  diagram.appendChild(nodesGrid);
+  lab.appendChild(diagram);
+  lab.appendChild(inspector);
+  mount.appendChild(lab);
 }
 
-export function renderContact(contactData, socialData) {
-  const mount = document.querySelector('[data-contact-mount]');
-  if (!mount) return;
+export function renderExperience(experience, education, certifications) {
+  const mount = document.querySelector('[data-experience-mount]');
+  if (!mount || !experience) return;
   mount.innerHTML = '';
-  if (!contactData) return;
 
-  const panel = el('div', 'contact-panel');
-  panel.setAttribute('data-reveal', '');
+  const header = el('div', 'section-header');
+  const title = el('h2', 'section-header__title', experience.title || 'Experience & Education');
+  title.id = 'experience-heading';
+  header.appendChild(title);
+  header.appendChild(el('p', 'section-header__lead', experience.lead));
+  mount.appendChild(header);
 
-  const intro = el('div', 'hero__copy');
-  const h2 = el('h2', 'contact-panel__title', contactData.title);
-  h2.id = 'contact-heading';
-  intro.appendChild(h2);
-  if (contactData.lead) intro.appendChild(el('p', 'contact-panel__lead', contactData.lead));
-  if (contactData.note) {
-    const note = el('p', 'mono', contactData.note);
-    note.style.fontSize = 'var(--text-xs)';
-    note.style.color = 'var(--text-secondary)';
-    intro.appendChild(note);
-  }
+  const timeline = el('div', 'timeline');
+  (experience.entries || []).forEach((entry) => {
+    const item = el('article', 'timeline-item');
+    const rowHeader = el('div', 'timeline-item__header');
+    rowHeader.appendChild(el('h3', 'timeline-item__org', entry.organization));
+    rowHeader.appendChild(el('span', 'timeline-item__period', entry.period));
+    item.appendChild(rowHeader);
 
-  const details = el('div', 'contact-panel__details');
+    item.appendChild(el('p', 'timeline-item__role', `${entry.role} · ${entry.category}`));
+    item.appendChild(el('p', 'timeline-item__summary', entry.summary));
 
-  const emailWrap = el('div', 'contact-detail');
-  emailWrap.appendChild(el('span', 'contact-detail__label', 'Direct Email'));
-  if (contactData.email?.status === 'ready' && contactData.email?.address) {
-    const mailLink = el('a', 'btn btn--primary', contactData.email.address);
-    mailLink.href = `mailto:${contactData.email.address}`;
-    emailWrap.appendChild(mailLink);
-  } else {
-    emailWrap.appendChild(el('span', 'status-badge status-badge--pending', contactData.email?.display || 'Email pending'));
-  }
-  details.appendChild(emailWrap);
+    if (Array.isArray(entry.highlights) && entry.highlights.length) {
+      const ul = el('ul', 'timeline-item__highlights');
+      entry.highlights.forEach((h) => ul.appendChild(el('li', '', h)));
+      item.appendChild(ul);
+    }
 
-  const cvWrap = el('div', 'contact-detail');
-  cvWrap.appendChild(el('span', 'contact-detail__label', 'Curriculum Vitae'));
-  if (contactData.cv?.status === 'ready' && contactData.cv?.href) {
-    const cvLink = el('a', 'btn btn--secondary', contactData.cv.label || 'Download CV');
-    cvLink.href = contactData.cv.href;
-    cvLink.setAttribute('download', '');
-    cvWrap.appendChild(cvLink);
-  } else {
-    cvWrap.appendChild(el('span', 'status-badge status-badge--pending', contactData.cv?.note || 'CV pending upload'));
-  }
-  details.appendChild(cvWrap);
+    timeline.appendChild(item);
+  });
+  mount.appendChild(timeline);
 
-  if (socialData?.links?.length) {
-    const socialWrap = el('div', 'contact-detail');
-    socialWrap.appendChild(el('span', 'contact-detail__label', socialData.title || 'Profiles'));
-    const list = el('div', 'social-list');
-    socialData.links.forEach((link) => {
-      if (link.status === 'ready' && link.url) {
-        const a = el('a', 'btn btn--secondary', link.platform);
-        a.href = link.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        list.appendChild(a);
-      } else {
-        list.appendChild(el('span', 'status-badge status-badge--pending', `${link.platform}: Pending`));
-      }
+  // Education & Certifications cards
+  const credGrid = el('div', 'credentials-grid');
+  if (education?.entries?.length) {
+    education.entries.forEach((edu) => {
+      const card = el('article', 'credential-card');
+      card.appendChild(el('span', 'bento-card__tag', 'Education'));
+      card.appendChild(el('h3', 'bento-card__title', edu.institution));
+      card.appendChild(el('p', 'bento-card__desc', `${edu.field} — ${edu.faculty} (${edu.location})`));
+      credGrid.appendChild(card);
     });
-    socialWrap.appendChild(list);
-    details.appendChild(socialWrap);
   }
 
-  panel.append(intro, details);
-  mount.appendChild(panel);
+  if (certifications?.entries?.length) {
+    const card = el('article', 'credential-card');
+    card.appendChild(el('span', 'bento-card__tag', 'Certifications & Training'));
+    card.appendChild(el('h3', 'bento-card__title', certifications.title || 'Programs'));
+    const ul = el('ul', 'timeline-item__highlights');
+    certifications.entries.forEach((cert) => {
+      ul.appendChild(el('li', '', `${cert.issuer} — ${cert.program}`));
+    });
+    card.appendChild(ul);
+    credGrid.appendChild(card);
+  }
+
+  if (credGrid.children.length) {
+    mount.appendChild(credGrid);
+  }
+}
+
+export function renderContact(contact, social, navigation) {
+  const mount = document.querySelector('[data-contact-mount]');
+  const footerMount = document.querySelector('[data-footer-mount]');
+  if (!mount || !contact) return;
+  mount.innerHTML = '';
+
+  const grid = el('div', 'contact-grid');
+
+  const left = el('div');
+  const title = el('h2', 'contact__title', contact.title || "Let's Build Something Useful.");
+  title.id = 'contact-heading';
+  left.appendChild(title);
+  left.appendChild(el('p', 'contact__lead', contact.lead));
+
+  const channels = el('div', 'contact-channels');
+
+  // Email
+  const emailRow = el('div', 'contact-channel');
+  emailRow.appendChild(el('span', 'contact-channel__label', 'Email'));
+  if (contact.email?.status === 'ready' && contact.email?.address) {
+    const a = el('a', 'btn btn--ghost', contact.email.address);
+    a.href = `mailto:${contact.email.address}`;
+    emailRow.appendChild(a);
+  } else {
+    emailRow.appendChild(el('span', 'pending-note', contact.email?.display || 'Email pending'));
+  }
+  channels.appendChild(emailRow);
+
+  // Social links (GitHub, LinkedIn, etc.)
+  (social?.links || []).forEach((link) => {
+    const row = el('div', 'contact-channel');
+    row.appendChild(el('span', 'contact-channel__label', link.platform));
+    if (link.status === 'ready' && link.url) {
+      const a = el('a', 'btn btn--ghost', link.handle || 'Open Profile');
+      a.href = link.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      row.appendChild(a);
+    } else {
+      row.appendChild(el('span', 'pending-note', link.handle || 'Pending URL'));
+    }
+    channels.appendChild(row);
+  });
+
+  left.appendChild(channels);
+
+  if (contact.cv?.status === 'ready' && contact.cv?.href) {
+    const cvBtn = el('a', 'btn btn--secondary', contact.cv.label || 'Download Resume');
+    cvBtn.href = contact.cv.href;
+    cvBtn.setAttribute('download', '');
+    left.appendChild(cvBtn);
+  }
+
+  // Right: Validated Contact Form (No fake submission)
+  const form = el('form', 'contact-form');
+  form.noValidate = true;
+
+  const nameField = el('div', 'form-field');
+  const nameLabel = el('label', 'form-field__label', 'Name');
+  nameLabel.htmlFor = 'contact-name';
+  const nameInput = el('input', 'form-field__input');
+  nameInput.id = 'contact-name';
+  nameInput.name = 'name';
+  nameInput.type = 'text';
+  nameInput.required = true;
+  nameInput.placeholder = 'Your name';
+  nameField.appendChild(nameLabel);
+  nameField.appendChild(nameInput);
+
+  const emailField = el('div', 'form-field');
+  const emailLabel = el('label', 'form-field__label', 'Email');
+  emailLabel.htmlFor = 'contact-email';
+  const emailInput = el('input', 'form-field__input');
+  emailInput.id = 'contact-email';
+  emailInput.name = 'email';
+  emailInput.type = 'email';
+  emailInput.required = true;
+  emailInput.placeholder = 'you@example.com';
+  emailField.appendChild(emailLabel);
+  emailField.appendChild(emailInput);
+
+  const msgField = el('div', 'form-field');
+  const msgLabel = el('label', 'form-field__label', 'Message');
+  msgLabel.htmlFor = 'contact-message';
+  const msgInput = el('textarea', 'form-field__textarea');
+  msgInput.id = 'contact-message';
+  msgInput.name = 'message';
+  msgInput.required = true;
+  msgInput.placeholder = 'Tell me about the problem or product you are working on...';
+  msgField.appendChild(msgLabel);
+  msgField.appendChild(msgInput);
+
+  const submitBtn = el('button', 'btn btn--primary', 'Send Message');
+  submitBtn.type = 'submit';
+
+  const feedback = el('p', 'form-feedback');
+  feedback.setAttribute('role', 'status');
+  feedback.hidden = true;
+
+  form.appendChild(nameField);
+  form.appendChild(emailField);
+  form.appendChild(msgField);
+  form.appendChild(submitBtn);
+  form.appendChild(feedback);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const nameVal = nameInput.value.trim();
+    const emailVal = emailInput.value.trim();
+    const msgVal = msgInput.value.trim();
+
+    if (!nameVal || !emailVal || !msgVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      feedback.textContent = 'Please enter your name, a valid email address, and a message.';
+      feedback.hidden = false;
+      return;
+    }
+
+    if (contact.form?.endpoint) {
+      try {
+        const res = await fetch(contact.form.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name: nameVal, email: emailVal, message: msgVal })
+        });
+        if (!res.ok) throw new Error('Submission failed');
+        feedback.textContent = 'Message sent successfully.';
+        form.reset();
+      } catch {
+        feedback.textContent = 'Unable to reach the configured form endpoint. Please try again later.';
+      }
+      feedback.hidden = false;
+      return;
+    }
+
+    if (contact.email?.status === 'ready' && contact.email?.address) {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${nameVal}`);
+      const body = encodeURIComponent(`${msgVal}\n\nFrom: ${nameVal} (${emailVal})`);
+      window.location.href = `mailto:${contact.email.address}?subject=${subject}&body=${body}`;
+      feedback.textContent = `Opening your email client to send to ${contact.email.address}.`;
+      feedback.hidden = false;
+      return;
+    }
+
+    feedback.textContent =
+      contact.form?.note ||
+      'Validation passed, but no backend form endpoint or email address is configured in data/contact.json yet.';
+    feedback.hidden = false;
+  });
+
+  grid.appendChild(left);
+  grid.appendChild(form);
+  mount.appendChild(grid);
+
+  // Footer navigation
+  if (footerMount && navigation?.items?.length) {
+    const existingNav = footerMount.querySelector('.site-footer__nav');
+    if (existingNav) existingNav.remove();
+    const nav = el('nav', 'site-footer__nav');
+    nav.setAttribute('aria-label', 'Footer navigation');
+    navigation.items.forEach((item) => {
+      const a = el('a', 'site-footer__link', item.label);
+      a.href = item.href;
+      nav.appendChild(a);
+    });
+    footerMount.appendChild(nav);
+  }
 }
