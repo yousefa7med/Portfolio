@@ -23,14 +23,14 @@
       },
       "screenshots": [
         {
-          "src": "assets/images/projects/kira/upload.png",
-          "alt": "KIRA data upload interface for submitting business datasets",
-          "label": "Data Upload"
-        },
-        {
           "src": "assets/images/projects/kira/dashboard.png",
           "alt": "KIRA business intelligence dashboard presenting key business metrics",
           "label": "Dashboard"
+        },
+        {
+          "src": "assets/images/projects/kira/upload.png",
+          "alt": "KIRA data upload interface for submitting business datasets",
+          "label": "Data Upload"
         },
         {
           "src": "assets/images/projects/kira/insights.png",
