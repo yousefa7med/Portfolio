@@ -1,0 +1,30 @@
+{
+  "title": "How I Think",
+  "lead": "Code is the medium, not the starting point. Before writing a widget or choosing a state pattern, I interrogate the problem, the user's constraints, and the trade-offs worth making.",
+  "principles": [
+    {
+      "id": "problem-framing",
+      "title": "Start with the friction, not the feature",
+      "summary": "Every product decision begins by mapping where users lose time, trust, or clarity. A smaller, sharper scope beats a crowded feature list.",
+      "practice": "Requirements discovery, workflow mapping, and questioning assumptions before committing to UI."
+    },
+    {
+      "id": "offline-and-resilience",
+      "title": "Design for real-world constraints",
+      "summary": "Unreliable connectivity, bilingual RTL/LTR layouts, and low-end hardware are not edge cases—they are the baseline environment for real users.",
+      "practice": "Offline-first persistence, local-first state, and predictable error recovery."
+    },
+    {
+      "id": "product-engineering-bridge",
+      "title": "Treat UX and architecture as one system",
+      "summary": "Good interfaces fail when backed by brittle state, and clean code fails when flows confuse users. Product thinking and engineering belong in the same conversation.",
+      "practice": "Structuring Flutter layers so business rules stay testable while interactions stay responsive."
+    },
+    {
+      "id": "explicit-trade-offs",
+      "title": "Make trade-offs explicit",
+      "summary": "Every technical choice—local database vs. remote sync, custom UI vs. platform convention—carries a cost. Naming those trade-offs early keeps teams aligned.",
+      "practice": "Documenting why an approach was chosen and what it intentionally leaves out."
+    }
+  ]
+}

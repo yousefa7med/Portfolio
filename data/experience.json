@@ -1,0 +1,52 @@
+{
+  "title": "Experience & Education",
+  "lead": "Real-world customer experience, structured engineering training, and computer science foundations.",
+  "entries": [
+    {
+      "id": "edb",
+      "organization": "Egypt Data Builders (EDB)",
+      "role": "Customer Experience",
+      "category": "Experience",
+      "period": "October 2026 – Present",
+      "summary": "Contributing to customer experience initiatives including community planning, rebranding efforts, and designing clearer CX journeys and workflows.",
+      "highlights": [
+        "Structured community planning and end-to-end customer experience workflows.",
+        "Supported rebranding initiatives with a focus on coherent user touchpoints."
+      ]
+    },
+    {
+      "id": "depi",
+      "organization": "DEPI (MCIT)",
+      "role": "Flutter Developer Training",
+      "category": "Training",
+      "period": "June 2025 – January 2026",
+      "summary": "Completed structured Flutter development training under the Digital Egypt Pioneers Initiative (Ministry of Communications and Information Technology).",
+      "highlights": [
+        "Built cross-platform mobile applications with Flutter and Dart.",
+        "Practiced modular architecture, UI implementation, and collaborative delivery."
+      ]
+    },
+    {
+      "id": "iti",
+      "organization": "Information Technology Institute (ITI)",
+      "role": "Completed Certifications",
+      "category": "Certification",
+      "period": "Completed",
+      "summary": "Completed technical certifications through ITI, strengthening core software engineering and mobile development fundamentals.",
+      "highlights": [
+        "Hands-on technical tracks reinforcing software engineering discipline."
+      ]
+    },
+    {
+      "id": "fayoum",
+      "organization": "Fayoum University",
+      "role": "Computer Science",
+      "category": "Education",
+      "period": "Faculty of Computers & AI",
+      "summary": "Studying Computer Science at the Faculty of Computers and Artificial Intelligence, Fayoum University.",
+      "highlights": [
+        "Foundations in algorithms, data structures, software engineering, and artificial intelligence."
+      ]
+    }
+  ]
+}

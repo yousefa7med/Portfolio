@@ -1,0 +1,109 @@
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  scrollbar-color: var(--border-strong) var(--bg-page);
+  scrollbar-width: thin;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--duration-base) var(--ease-out-expo),
+    color var(--duration-base) var(--ease-out-expo);
+}
+
+::selection {
+  background-color: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 68ch;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: var(--space-4);
+  z-index: var(--z-skip);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--bg-surface-ink);
+  color: var(--text-on-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.section {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.section.hero {
+  border-top: 0;
+  padding-block-start: clamp(2rem, 5vw, 4.5rem);
+}
+
+.section-header {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-end: var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .section-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: end;
+    gap: var(--space-6);
+  }
+}
+
+.section-header__title {
+  font-size: var(--text-2xl);
+}
+
+.section-header__lead {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.loading-state,
+.error-state {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: var(--space-5);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}

@@ -1,0 +1,32 @@
+/* Scroll Reveal & Motion Grammar
+   Content stays visible by default (no empty opacity:0 voids). */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+  transition-delay: calc(var(--stagger-index, 0) * 45ms);
+}
+
+.js-motion-ready [data-reveal="pending"] {
+  transform: translateY(14px);
+}
+
+.js-motion-ready [data-reveal="visible"] {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js-motion-ready [data-reveal="pending"],
+  .js-motion-ready [data-reveal="visible"] {
+    transform: none;
+  }
+}

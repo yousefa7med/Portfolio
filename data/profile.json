@@ -1,0 +1,46 @@
+{
+  "name": "Youssef Ahmed",
+  "wordmark": "Y/A",
+  "role": "Flutter Developer & Product-Minded Software Engineer",
+  "headline": "From Problems to Digital Solutions.",
+  "supportingStatement": "Flutter Developer & Product-minded Software Engineer building practical, user-focused digital products.",
+  "about": {
+    "title": "From Discovery to Shipped Code",
+    "lead": "Good software starts long before the first widget is written. I bridge product framing, interface clarity, and maintainable engineering so every technical decision serves a real user need.",
+    "pillars": [
+      {
+        "label": "01 / Discovery",
+        "title": "Understanding User Needs",
+        "detail": "Interrogating the workflow, environment, and friction points before proposing features."
+      },
+      {
+        "label": "02 / Product",
+        "title": "Product Thinking & UI/UX Decisions",
+        "detail": "Scoping what matters, shaping clear information hierarchy, and making trade-offs explicit."
+      },
+      {
+        "label": "03 / Engineering",
+        "title": "Maintainable Software",
+        "detail": "Structuring Flutter applications with clean boundaries, resilient local state, and predictable API layers."
+      }
+    ]
+  },
+  "floatingChips": [
+    "Flutter & Dart",
+    "Product Thinking",
+    "Offline-First",
+    "Clean Architecture"
+  ],
+  "portrait": {
+    "src": "assets/images/portrait/youssef-ahmed-portrait.png",
+    "alt": "Portrait of Youssef Ahmed, Flutter Developer and Product-Minded Software Engineer",
+    "width": 1200,
+    "height": 1600,
+    "status": "ready"
+  },
+  "resume": {
+    "label": "Download Resume",
+    "href": "assets/docs/Youssef Ahmed - Resume.pdf",
+    "status": "ready"
+  }
+}

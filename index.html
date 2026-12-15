@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youssef Ahmed — Flutter Developer &amp; Product-Minded Software Engineer</title>
+  <meta name="description" content="From Problems to Digital Solutions. Personal portfolio of Youssef Ahmed — Flutter Developer and product-minded Software Engineer building thoughtful digital products.">
+  <meta name="author" content="Youssef Ahmed">
+  <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171918" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youssef Ahmed — From Problems to Digital Solutions">
+  <meta property="og:description" content="Flutter Developer and product-minded Software Engineer combining product thinking, user-centered design, and solid engineering.">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Youssef Ahmed — From Problems to Digital Solutions">
+  <meta name="twitter:description" content="Flutter Developer and product-minded Software Engineer.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Pre-paint theme initialization to prevent Flash of Wrong Theme (FOWT) -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('ya-portfolio-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Typography: Space Grotesk, Inter, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top" data-header>
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top" aria-label="Youssef Ahmed — Home">
+        <span class="brand-mark__symbol" aria-hidden="true">Y/A</span>
+        <span class="brand-mark__name" data-brand-name>Youssef Ahmed</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation" id="primary-nav">
+        <ul class="site-nav__list" data-nav-list></ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__text" data-theme-label>Ink</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          data-menu-toggle
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer hidden>
+    <nav class="mobile-drawer__nav" aria-label="Mobile navigation">
+      <ul class="mobile-drawer__list" data-mobile-nav-list></ul>
+    </nav>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container" data-hero-mount>
+        <p class="loading-state">Loading portfolio…</p>
+      </div>
+    </section>
+
+    <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="container" data-philosophy-mount></div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container" data-projects-mount></div>
+    </section>
+
+    <section class="section capabilities" id="capabilities" aria-labelledby="capabilities-heading">
+      <div class="container" data-capabilities-mount></div>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-heading">
+      <div class="container" data-experience-mount></div>
+    </section>
+
+    <section class="section education" id="education" aria-labelledby="education-heading">
+      <div class="container" data-education-mount></div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container" data-contact-mount></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner" data-footer-mount>
+      <p class="site-footer__copy">Youssef Ahmed — From Problems to Digital Solutions.</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Dialog -->
+  <div
+    class="case-dialog-backdrop"
+    id="case-study-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="case-dialog-title"
+    hidden
+    data-case-dialog
+  >
+    <div class="case-dialog" role="document" data-case-panel>
+      <header class="case-dialog__header">
+        <div class="case-dialog__title-wrap">
+          <h2 class="case-dialog__title" id="case-dialog-title" data-case-title></h2>
+          <p class="case-dialog__meta" data-case-meta></p>
+        </div>
+        <button
+          type="button"
+          class="case-dialog__close"
+          data-case-close
+          aria-label="Close case study"
+        >
+          <span aria-hidden="true">&times;</span>
+          <span class="case-dialog__close-label">Close</span>
+        </button>
+      </header>
+      <div class="case-dialog__body" data-case-body tabindex="0"></div>
+    </div>
+  </div>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "title": "Elsewhere",
+  "links": [
+    {
+      "id": "github",
+      "platform": "GitHub",
+      "handle": "Pending profile URL",
+      "url": null,
+      "status": "pending"
+    },
+    {
+      "id": "linkedin",
+      "platform": "LinkedIn",
+      "handle": "Pending profile URL",
+      "url": null,
+      "status": "pending"
+    },
+    {
+      "id": "x-twitter",
+      "platform": "X / Portfolio Notes",
+      "handle": "Pending profile URL",
+      "url": null,
+      "status": "pending"
+    }
+  ]
+}

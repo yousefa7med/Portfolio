@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "wordmark": "Y/A",
+    "name": "Youssef Ahmed",
+    "href": "index.html#top"
+  },
+  "items": [
+    { "label": "About", "href": "#about" },
+    { "label": "Capabilities", "href": "#capabilities" },
+    { "label": "Projects", "href": "#projects" },
+    { "label": "Architecture", "href": "#engineering" },
+    { "label": "Experience", "href": "#experience" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "themeToggle": {
+    "label": "Toggle color theme",
+    "lightLabel": "Paper",
+    "darkLabel": "Ink"
+  }
+}

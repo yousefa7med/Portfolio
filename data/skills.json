@@ -1,0 +1,91 @@
+{
+  "title": "Capabilities",
+  "lead": "An integrated practice across product framing, interface design, and Flutter systems engineering.",
+  "bento": [
+    {
+      "id": "product-thinking",
+      "span": "wide",
+      "tag": "Strategy",
+      "title": "Product Thinking",
+      "description": "Translating ambiguous business goals into concrete user flows, scoped requirements, and explicit trade-offs.",
+      "details": ["Problem Framing", "Requirements Analysis", "User Journey Mapping", "Feature Scoping"]
+    },
+    {
+      "id": "ui-ux-design",
+      "span": "standard",
+      "tag": "Interface",
+      "title": "UI/UX Design",
+      "description": "Designing calm, high-contrast interfaces with clear hierarchy and native Arabic/English ergonomics.",
+      "details": ["Information Architecture", "Wireframing", "RTL/LTR Systems", "Design Tokens"]
+    },
+    {
+      "id": "flutter-dart",
+      "span": "standard",
+      "tag": "Core Stack",
+      "title": "Flutter & Dart",
+      "description": "Building responsive, cross-platform mobile applications with smooth custom interactions and modular widgets.",
+      "details": ["Dart 3", "Custom Layouts", "Responsive UI", "State Management"]
+    },
+    {
+      "id": "architecture-engineering",
+      "span": "tall",
+      "tag": "Systems",
+      "title": "Architecture & Engineering",
+      "description": "Structuring codebases for clarity and long-term maintainability so features evolve without fragile rewrites.",
+      "details": ["Feature-based Clean Architecture", "Cubit / BLoC", "Repository Pattern", "Dependency Injection"]
+    },
+    {
+      "id": "backend-integration",
+      "span": "standard",
+      "tag": "Connectivity",
+      "title": "Backend Integration",
+      "description": "Connecting mobile clients to RESTful services with resilient error handling, mapping, and loading states.",
+      "details": ["REST APIs", "JSON Serialization", "Async State Handling", "AI / Maps APIs"]
+    },
+    {
+      "id": "offline-first",
+      "span": "wide",
+      "tag": "Resilience",
+      "title": "Offline-first Development",
+      "description": "Ensuring critical workflows keep running on-device when connectivity drops—treating offline as a baseline.",
+      "details": ["ObjectBox", "Local Persistence", "Cached Travel Data", "Fast Local Queries"]
+    }
+  ],
+  "engineeringNodes": [
+    {
+      "id": "presentation",
+      "label": "Presentation & UI",
+      "subtitle": "Widgets + Cubit / BLoC",
+      "summary": "Reactive Flutter screens listen to explicit UI states (initial, loading, populated, error) without embedding business rules inside widgets.",
+      "concepts": ["Flutter Widgets", "Cubit / BLoC", "State Isolation"]
+    },
+    {
+      "id": "domain",
+      "label": "Feature-Based Domain",
+      "subtitle": "Clean Architecture Boundaries",
+      "summary": "Features are organized by business capability rather than file type, keeping entities and use-case rules independent of frameworks.",
+      "concepts": ["Feature-based Clean Architecture", "Use Cases", "Dependency Injection"]
+    },
+    {
+      "id": "repository",
+      "label": "Repository Contract",
+      "subtitle": "Single Source of Truth",
+      "summary": "Abstracts whether data comes from a remote endpoint or local storage, making data sources swappable and testable.",
+      "concepts": ["Repository Pattern", "Data Mapping", "Error Boundaries"]
+    },
+    {
+      "id": "remote",
+      "label": "REST API Integration",
+      "subtitle": "Remote Services",
+      "summary": "Typed network clients handle serialization, timeouts, and structured failure mapping for backend APIs, maps, and AI endpoints.",
+      "concepts": ["REST API Integration", "Payload Validation", "Graceful Degradation"]
+    },
+    {
+      "id": "local",
+      "label": "Local Persistence",
+      "subtitle": "Offline-First Engine",
+      "summary": "On-device databases such as ObjectBox and local caches power uninterrupted inventory, favorites, and offline travel workflows.",
+      "concepts": ["Local Persistence", "ObjectBox", "Offline-first Design"]
+    }
+  ]
+}

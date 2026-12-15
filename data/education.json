@@ -1,0 +1,12 @@
+{
+  "title": "Education",
+  "entries": [
+    {
+      "id": "fayoum-fcai",
+      "institution": "Fayoum University",
+      "faculty": "Faculty of Computers and Artificial Intelligence",
+      "field": "Computer Science",
+      "location": "Fayoum, Egypt"
+    }
+  ]
+}
