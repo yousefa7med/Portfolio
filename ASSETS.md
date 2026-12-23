@@ -20,7 +20,7 @@ assets/
 │       │   ├── inventra-offline-sync.webp
 │       │   └── inventra-arabic-workflow.webp
 │       ├── kira/
-│       │   ├── assets/images/projects/kira/kira-banner.png
+│       │   ├── assets/images/projects/kira/kira-banner.webp
 │       │   ├── kira-bi-dashboard.webp
 │       │   └── kira-decision-flow.webp
 │       ├── go-metro/
@@ -45,7 +45,7 @@ assets/
 | `assets/images/projects/inventra/inventra-cover.webp` | Inventra primary project visual | `1600 × 1000 px` | `16:10` | `.webp` | `data/projects.json` |
 | `assets/images/projects/inventra/inventra-offline-sync.webp` | Inventra case study — ObjectBox offline architecture | `1400 × 900 px` | `14:9` | `.webp` | `data/projects.json` |
 | `assets/images/projects/inventra/inventra-arabic-workflow.webp` | Inventra case study — Arabic-first RTL inventory UI | `1400 × 900 px` | `14:9` | `.webp` | `data/projects.json` |
-| `assets/images/projects/kira/assets/images/projects/kira/kira-banner.png` | KIRA primary project visual | `1600 × 1000 px` | `16:10` | `.webp` | `data/projects.json` |
+| `assets/images/projects/kira/assets/images/projects/kira/kira-banner.webp` | KIRA primary project visual | `1600 × 1000 px` | `16:10` | `.webp` | `data/projects.json` |
 | `assets/images/projects/kira/kira-bi-dashboard.webp` | KIRA case study — BI & decision-support views | `1400 × 900 px` | `14:9` | `.webp` | `data/projects.json` |
 | `assets/images/projects/kira/kira-decision-flow.webp` | KIRA case study — product requirements & API flow | `1400 × 900 px` | `14:9` | `.webp` | `data/projects.json` |
 | `assets/images/projects/go-metro/go-metro-cover.webp` | Go Metro primary project visual | `1600 × 1000 px` | `16:10` | `.webp` | `data/projects.json` |

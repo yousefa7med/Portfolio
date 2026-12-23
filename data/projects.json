@@ -17,38 +17,38 @@
         "REST APIs"
       ],
       "cover": {
-        "src": "assets/images/projects/kira/kira-banner.png",
+        "src": "assets/images/projects/kira/kira-banner.webp",
         "alt": "KIRA AI-powered business intelligence and decision support platform",
         "status": "ready"
       },
       "screenshots": [
         {
-          "src": "assets/images/projects/kira/dashboard.png",
+          "src": "assets/images/projects/kira/dashboard.webp",
           "alt": "KIRA business intelligence dashboard presenting key business metrics",
           "label": "Dashboard"
         },
         {
-          "src": "assets/images/projects/kira/upload.png",
+          "src": "assets/images/projects/kira/upload.webp",
           "alt": "KIRA data upload interface for submitting business datasets",
           "label": "Data Upload"
         },
         {
-          "src": "assets/images/projects/kira/insights.png",
+          "src": "assets/images/projects/kira/insights.webp",
           "alt": "KIRA AI-generated business insights and analytical findings",
           "label": "Insights"
         },
         {
-          "src": "assets/images/projects/kira/chat.png",
+          "src": "assets/images/projects/kira/chat.webp",
           "alt": "KIRA conversational AI interface for exploring business data",
           "label": "AI Chat"
         },
         {
-          "src": "assets/images/projects/kira/history.png",
+          "src": "assets/images/projects/kira/history.webp",
           "alt": "KIRA report history displaying previously analyzed datasets",
           "label": "History"
         },
         {
-          "src": "assets/images/projects/kira/login.png",
+          "src": "assets/images/projects/kira/login.webp",
           "alt": "KIRA user authentication interface",
           "label": "Authentication"
         }
@@ -104,7 +104,7 @@
         "Arabic RTL"
       ],
       "cover": {
-        "src": "assets/images/projects/inventra/Inventra banner.png",
+        "src": "assets/images/projects/inventra/Inventra-banner.webp",
         "alt": "Inventra Arabic-first offline inventory management banner",
         "status": "ready"
       },
@@ -148,28 +148,28 @@
         "Local Favorites"
       ],
       "cover": {
-        "src": "assets/images/projects/go-metro/go-metro-cover.png",
+        "src": "assets/images/projects/go-metro/go-metro-banner.webp",
         "alt": "Go Metro Cairo Metro route finder banner",
         "status": "ready"
       },
       "screenshots": [
         {
-          "src": "assets/images/projects/go-metro/Home.png",
+          "src": "assets/images/projects/go-metro/Home.webp",
           "alt": "Go Metro route finder home screen",
           "label": "Home"
         },
         {
-          "src": "assets/images/projects/go-metro/lines.png",
+          "src": "assets/images/projects/go-metro/lines.webp",
           "alt": "Go Metro Cairo Metro lines overview screen",
           "label": "Lines"
         },
         {
-          "src": "assets/images/projects/go-metro/details.png",
+          "src": "assets/images/projects/go-metro/details.webp",
           "alt": "Go Metro route details and transfer stations screen",
           "label": "Route Details"
         },
         {
-          "src": "assets/images/projects/go-metro/settings.png",
+          "src": "assets/images/projects/go-metro/settings.webp",
           "alt": "Go Metro bilingual settings screen",
           "label": "Settings"
         }
@@ -212,38 +212,38 @@
         "AI Chatbot"
       ],
       "cover": {
-        "src": "assets/images/projects/boslah/boslah-banner.png",
+        "src": "assets/images/projects/boslah/boslah-banner.webp",
         "alt": "Boslah tourism application banner",
         "status": "ready"
       },
       "screenshots": [
         {
-          "src": "assets/images/projects/boslah/home.png",
+          "src": "assets/images/projects/boslah/home.webp",
           "alt": "Boslah home discovery screen",
           "label": "Home"
         },
         {
-          "src": "assets/images/projects/boslah/schedule.png",
+          "src": "assets/images/projects/boslah/schedule.webp",
           "alt": "Boslah trip schedule planner screen",
           "label": "Schedule"
         },
         {
-          "src": "assets/images/projects/boslah/details.png",
+          "src": "assets/images/projects/boslah/details.webp",
           "alt": "Boslah Details screen",
           "label": "place Details"
         },
         {
-          "src": "assets/images/projects/boslah/fav.png",
+          "src": "assets/images/projects/boslah/fav.webp",
           "alt": "Boslah saved favorites screen",
           "label": "Favorites"
         },
         {
-          "src": "assets/images/projects/boslah/profile.png",
+          "src": "assets/images/projects/boslah/profile.webp",
           "alt": "Boslah user profile screen",
           "label": "Profile"
         },
         {
-          "src": "assets/images/projects/boslah/login.png",
+          "src": "assets/images/projects/boslah/login.webp",
           "alt": "Boslah login screen",
           "label": "Login"
         }
