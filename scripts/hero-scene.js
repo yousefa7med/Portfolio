@@ -3,11 +3,14 @@ export async function initHeroScene() {
   if (!canvas) return;
 
   const prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let THREE;
   try {
-    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    THREE = await import(
+      'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'
+    );
   } catch {
     // Graceful fallback if Three.js CDN is unreachable
     return;
@@ -36,21 +39,30 @@ export async function initHeroScene() {
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
 
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const isLight =
+    document.documentElement.getAttribute('data-theme') === 'light';
 
-  const cyan = new THREE.Color('#22D3EE');
+  // Use a darker cyan in light mode so the points remain visible.
+  const cyanDark = new THREE.Color('#22D3EE');
+  const cyanLight = new THREE.Color('#0E7490');
   const coral = new THREE.Color('#FF5436');
-  const boneLight = new THREE.Color('#46464D');
+  const boneLight = new THREE.Color('#39ae93');
   const boneDark = new THREE.Color('#F4F1EA');
-  const bone = isLight ? boneLight : boneDark;
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
+
     positions[i3] = (Math.random() - 0.5) * 20;
     positions[i3 + 1] = (Math.random() - 0.5) * 12;
     positions[i3 + 2] = (Math.random() - 0.5) * 6;
 
-    const palettePick = i % 7 === 0 ? coral : i % 3 === 0 ? cyan : bone;
+    const palettePick =
+      i % 7 === 0
+        ? coral
+        : i % 3 === 0
+          ? (isLight ? cyanLight : cyanDark)
+          : (isLight ? boneLight : boneDark);
+
     colors[i3] = palettePick.r;
     colors[i3 + 1] = palettePick.g;
     colors[i3 + 2] = palettePick.b;
@@ -64,7 +76,7 @@ export async function initHeroScene() {
     size: isCompact ? 0.08 : 0.095,
     vertexColors: true,
     transparent: true,
-    opacity: isLight ? 0.35 : 0.55
+    opacity: isLight ? 0.5 : 0.55
   });
 
   const points = new THREE.Points(geometry, material);
@@ -78,23 +90,32 @@ export async function initHeroScene() {
     transparent: true,
     opacity: isLight ? 0.38 : 0.08
   });
+
   const wireMesh = new THREE.Mesh(wireGeo, wireMat);
   wireMesh.position.set(isCompact ? 0 : 4.2, 0, -2);
   scene.add(wireMesh);
 
   function applyThemeColors(light) {
-    wireMat.color.set(light ? 0x22d3ee : 0x22d3ee);
-    wireMat.opacity = light ? 0.38 : 0.08;
-    wireMat.needsUpdate = true;
+    wireMat.color.set(0x22d3ee);
+    wireMat.opacity = light ? 0.38 : 0.18;
+
     const colorAttr = geometry.attributes.color;
-    const bone = light ? boneLight : boneDark;
+
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      const pick = i % 7 === 0 ? coral : i % 3 === 0 ? cyan : bone;
+
+      const pick =
+        i % 7 === 0
+          ? coral
+          : i % 3 === 0
+            ? (light ? cyanLight : cyanDark)
+            : (light ? boneLight : boneDark);
+
       colorAttr.setX(i3, pick.r);
       colorAttr.setY(i3, pick.g);
       colorAttr.setZ(i3, pick.b);
     }
+
     colorAttr.needsUpdate = true;
   }
 
@@ -102,21 +123,31 @@ export async function initHeroScene() {
 
   const themeObserver = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
-        const nextLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (
+        mutation.type === 'attributes' &&
+        mutation.attributeName === 'data-theme'
+      ) {
+        const nextLight =
+          document.documentElement.getAttribute('data-theme') === 'light';
+
+        material.opacity = nextLight ? 0.5 : 0.55;
         applyThemeColors(nextLight);
       }
     }
   });
+
   themeObserver.observe(document.documentElement, { attributes: true });
 
   function resize() {
     const parent = canvas.parentElement;
     if (!parent) return;
+
     const width = parent.clientWidth || window.innerWidth;
     const height = parent.clientHeight || window.innerHeight;
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(width, height, false);
+
     camera.aspect = width / Math.max(height, 1);
     camera.updateProjectionMatrix();
   }
@@ -131,6 +162,7 @@ export async function initHeroScene() {
 
   let pointerX = 0;
   let pointerY = 0;
+
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -142,6 +174,7 @@ export async function initHeroScene() {
 
   let isHeroVisible = true;
   const heroSection = document.getElementById('hero');
+
   if (heroSection && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -149,6 +182,7 @@ export async function initHeroScene() {
       },
       { threshold: 0.05 }
     );
+
     observer.observe(heroSection);
   }
 
@@ -157,11 +191,14 @@ export async function initHeroScene() {
 
   function animate() {
     rafId = window.requestAnimationFrame(animate);
+
     if (!isHeroVisible || document.hidden) return;
 
     const elapsed = clock.getElapsedTime();
+
     points.rotation.y = elapsed * 0.03 + pointerX * 0.25;
     points.rotation.x = pointerY * 0.18;
+
     wireMesh.rotation.y = elapsed * 0.06;
     wireMesh.rotation.x = elapsed * 0.03;
 
@@ -172,6 +209,7 @@ export async function initHeroScene() {
 
   window.addEventListener('pagehide', () => {
     window.cancelAnimationFrame(rafId);
+    themeObserver.disconnect();
     geometry.dispose();
     material.dispose();
     wireGeo.dispose();

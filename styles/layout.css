@@ -93,6 +93,13 @@
   letter-spacing: -0.015em;
 }
 
+.brand-mark__logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
 .site-nav {
   display: none;
 }

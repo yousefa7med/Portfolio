@@ -8,7 +8,7 @@
   <meta name="author" content="Youssef Ahmed">
   <meta name="theme-color" content="#0E0E10">
 
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon2.svg?v=2">
 
   <script>
     (function () {
@@ -34,9 +34,16 @@
   <header class="site-header" id="top" data-header>
     <div class="container header-inner">
       <a class="brand-mark" href="index.html#top" aria-label="Youssef Ahmed — Home">
-        <span class="brand-mark__symbol" aria-hidden="true">Y/A</span>
+        <img class="brand-mark__logo" src="assets/logo/logo-dark.svg" alt="Y/A" width="32" height="32" data-logo>
         <span class="brand-mark__name" data-brand-name>Youssef Ahmed</span>
       </a>
+      <script>
+        (function () {
+          var logo = document.querySelector('[data-logo]');
+          var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+          if (logo) logo.src = 'assets/logo/logo-' + theme + '.svg';
+        })();
+      </script>
 
       <nav class="site-nav" aria-label="Primary navigation">
         <ul class="site-nav__list" data-nav-list></ul>

@@ -19,9 +19,7 @@
   <meta name="twitter:title" content="Youssef Ahmed — From Problems to Digital Solutions">
   <meta name="twitter:description" content="Flutter Developer &amp; Product-minded Software Engineer.">
 
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-
-  <!-- Pre-paint theme initialization (Dark default, prevents FOWT) -->
+<link rel="icon" type="image/svg+xml" href="/assets/icons/favicon2.svg?v=2">
   <script>
     (function () {
       try {
@@ -47,9 +45,16 @@
   <header class="site-header" id="top" data-header>
     <div class="container header-inner">
       <a class="brand-mark" href="#top" aria-label="Youssef Ahmed — Home">
-        <span class="brand-mark__symbol" aria-hidden="true">Y/A</span>
+        <img class="brand-mark__logo" src="assets/logo/logo-dark.svg" alt="Y/A" width="32" height="32" data-logo>
         <span class="brand-mark__name" data-brand-name>Youssef Ahmed</span>
       </a>
+      <script>
+        (function () {
+          var logo = document.querySelector('[data-logo]');
+          var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+          if (logo) logo.src = 'assets/logo/logo-' + theme + '.svg';
+        })();
+      </script>
 
       <nav class="site-nav" aria-label="Primary navigation" id="primary-nav">
         <ul class="site-nav__list" data-nav-list></ul>

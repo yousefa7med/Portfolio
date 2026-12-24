@@ -4,6 +4,11 @@ function applyTheme(theme, toggleBtn, labelEl, labels) {
   const resolved = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', resolved);
 
+  var logo = document.querySelector('[data-logo]');
+  if (logo) {
+    logo.src = 'assets/logo/logo-' + resolved + '.svg';
+  }
+
   if (toggleBtn) {
     toggleBtn.setAttribute('aria-pressed', resolved === 'dark' ? 'true' : 'false');
   }
