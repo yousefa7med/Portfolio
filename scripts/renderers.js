@@ -335,6 +335,7 @@ export function renderProjects(projectsData) {
 
     if (shots.length > 0) {
       let activeIndex = 0;
+      let isTransitioning = false;
       const rig = el('div', 'phone-rig');
 
       const img = document.createElement('img');
@@ -358,12 +359,60 @@ export function renderProjects(projectsData) {
       const pills = el('div', 'carousel-pills');
 
       function updateShot(newIndex) {
-        activeIndex = (newIndex + shots.length) % shots.length;
-        img.src = shots[activeIndex].src;
-        img.alt = shots[activeIndex].alt;
+        const wrapped = (newIndex + shots.length) % shots.length;
+        if (isTransitioning || wrapped === activeIndex) return;
+        activeIndex = wrapped;
+
         pills.querySelectorAll('.carousel-pill').forEach((p, idx) => {
           p.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
         });
+
+        const next = shots[activeIndex];
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const finish = () => {
+          isTransitioning = false;
+          img.style.opacity = '';
+          img.style.transition = '';
+        };
+
+        const fadeIn = () => {
+          img.style.opacity = '1';
+          img.addEventListener(
+            'transitionend',
+            () => {
+              finish();
+            },
+            { once: true }
+          );
+        };
+
+        const swap = () => {
+          img.src = next.src;
+          img.alt = next.alt;
+          if (img.complete && img.naturalWidth) {
+            fadeIn();
+          } else {
+            const onReady = () => {
+              img.removeEventListener('load', onReady);
+              img.removeEventListener('error', onReady);
+              fadeIn();
+            };
+            img.addEventListener('load', onReady, { once: true });
+            img.addEventListener('error', onReady, { once: true });
+          }
+        };
+
+        if (prefersReduced) {
+          swap();
+          return;
+        }
+
+        isTransitioning = true;
+        img.style.transition = 'opacity 240ms cubic-bezier(0.16, 1, 0.3, 1)';
+        img.style.opacity = '0';
+        img.addEventListener('transitionend', swap, { once: true });
       }
 
       shots.forEach((shot, idx) => {

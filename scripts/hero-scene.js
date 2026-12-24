@@ -36,9 +36,13 @@ export async function initHeroScene() {
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
 
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
   const cyan = new THREE.Color('#22D3EE');
   const coral = new THREE.Color('#FF5436');
-  const bone = new THREE.Color('#F4F1EA');
+  const boneLight = new THREE.Color('#46464D');
+  const boneDark = new THREE.Color('#F4F1EA');
+  const bone = isLight ? boneLight : boneDark;
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
@@ -60,7 +64,7 @@ export async function initHeroScene() {
     size: isCompact ? 0.08 : 0.095,
     vertexColors: true,
     transparent: true,
-    opacity: 0.55
+    opacity: isLight ? 0.35 : 0.55
   });
 
   const points = new THREE.Points(geometry, material);
@@ -69,14 +73,42 @@ export async function initHeroScene() {
   // Subtle spatial wireframe node cluster on the right (behind portrait)
   const wireGeo = new THREE.IcosahedronGeometry(3.4, 1);
   const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x22d3ee,
+    color: isLight ? 0x0e7490 : 0x22d3ee,
     wireframe: true,
     transparent: true,
-    opacity: 0.08
+    opacity: isLight ? 0.38 : 0.08
   });
   const wireMesh = new THREE.Mesh(wireGeo, wireMat);
   wireMesh.position.set(isCompact ? 0 : 4.2, 0, -2);
   scene.add(wireMesh);
+
+  function applyThemeColors(light) {
+    wireMat.color.set(light ? 0x22d3ee : 0x22d3ee);
+    wireMat.opacity = light ? 0.38 : 0.08;
+    wireMat.needsUpdate = true;
+    const colorAttr = geometry.attributes.color;
+    const bone = light ? boneLight : boneDark;
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      const pick = i % 7 === 0 ? coral : i % 3 === 0 ? cyan : bone;
+      colorAttr.setX(i3, pick.r);
+      colorAttr.setY(i3, pick.g);
+      colorAttr.setZ(i3, pick.b);
+    }
+    colorAttr.needsUpdate = true;
+  }
+
+  applyThemeColors(isLight);
+
+  const themeObserver = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+        const nextLight = document.documentElement.getAttribute('data-theme') === 'light';
+        applyThemeColors(nextLight);
+      }
+    }
+  });
+  themeObserver.observe(document.documentElement, { attributes: true });
 
   function resize() {
     const parent = canvas.parentElement;

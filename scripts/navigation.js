@@ -42,6 +42,25 @@ export function initNavigation() {
     });
   }
 
+  // Brand link: return to the top of the page.
+  // The #top target is the sticky header, which is always visually in view,
+  // so native fragment navigation is a no-op; scroll explicitly instead.
+  // The #top URL is preserved and keyboard activation (Enter) fires click.
+  const brandLink = document.querySelector('.brand-mark');
+  if (brandLink) {
+    brandLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      const prefersReduced =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        history.pushState(null, '', '#top');
+      } catch {
+        // Ignore history restrictions
+      }
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  }
+
   // Active section tracking
   const navLinks = Array.from(document.querySelectorAll('.site-nav__link'));
   const sections = navLinks
